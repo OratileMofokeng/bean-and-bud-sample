@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean &amp; Bud · Coffee, Wellness, Food · Noordhang</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Bean & Bud: speciality coffee, CBD wellness, good food and a space to be. 88 Witkoppen Rd, Noordhang. Drive-thru open 24 hours. Book a Reset.">
+<meta property="og:title" content="Bean & Bud · Stay Curious ;)">
+<meta property="og:description" content="Energy, then balance. Speciality coffee, CBD wellness and Resets you can book. Drive-thru open 24 hours.">
+<meta property="og:image" content="https://oratilemofokeng.github.io/bean-and-bud-sample/photos/p2.jpg">
+<meta property="og:url" content="https://oratilemofokeng.github.io/bean-and-bud-sample/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0a08; --ink2:#15110d; --ink3:#1d1813;
+  --cream:#efe6d6; --cream2:#cfc4b2; --mute:#8d8273;
+  --crema:#d4935a; --bud:#a9c46c; --acc:#d4935a;
+  --line:rgba(239,230,214,.12); --glass:rgba(29,24,19,.55);
+  --r:22px; --ease:cubic-bezier(.2,.7,.1,1);
+  --disp:'Bricolage Grotesque',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased;scroll-behavior:auto}
+body{overflow-x:hidden;line-height:1.55}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--acc);color:var(--ink)}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+
+/* glass */
+.glass{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 30px 80px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(239,230,214,.08),transparent 60%);opacity:0;transition:opacity .4s}
+.glass:hover::before{opacity:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.5em;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .3s;white-space:nowrap}
+.btn-acc{background:var(--acc);color:var(--ink);box-shadow:0 10px 40px -10px var(--acc)}
+.btn-acc:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px var(--acc)}
+.btn-ghost{border:1px solid var(--line);background:rgba(239,230,214,.04)}
+.btn-ghost:hover{background:rgba(239,230,214,.1)}
+.btn .arr{transition:transform .35s var(--ease)}.btn:hover .arr{transform:translateX(4px)}
+
+/* ===== AGE GATE / INTRO ===== */
+#gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 40%,#231a12,#0a0806 70%);transition:clip-path 1.2s var(--ease)}
+#gate.gone{clip-path:inset(0 0 100% 0)}
+.gate-in{text-align:center;padding:2rem;max-width:520px}
+.gate-in img{width:180px;margin:0 auto 2.2rem;opacity:0;animation:fadeUp 1s .2s var(--ease) forwards}
+.gate-in h2{font-family:var(--disp);font-weight:300;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-.02em;opacity:0;animation:fadeUp 1s .45s var(--ease) forwards}
+.gate-in h2 em{font-style:normal;color:var(--crema)}
+.gate-in p{color:var(--cream2);margin:1rem auto 2rem;max-width:400px;opacity:0;animation:fadeUp 1s .6s var(--ease) forwards}
+.gate-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 1s .75s var(--ease) forwards}
+.gate-fine{margin-top:1.6rem;color:var(--mute);font-size:.72rem}
+.gate-no{display:none;margin-top:1.2rem;color:var(--crema)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ===== NAV ===== */
+nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1240px,94vw);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .7rem .6rem 1.2rem;border-radius:999px;transition:transform .5s var(--ease)}
+nav.top.hide{transform:translate(-50%,-130%)}
+nav.top .logo img{height:26px}
+nav.top ul{display:flex;gap:1.8rem;list-style:none;font-size:.9rem;color:var(--cream2)}
+nav.top ul a{position:relative}
+nav.top ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-r{display:flex;align-items:center;gap:.6rem}
+.status{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--cream2);padding:.45rem .8rem;border-radius:999px;border:1px solid var(--line)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--bud);box-shadow:0 0 0 0 var(--bud);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(169,196,108,.6)}70%{box-shadow:0 0 0 9px rgba(169,196,108,0)}100%{box-shadow:0 0 0 0 rgba(169,196,108,0)}}
+.mybook{display:none;font-size:.75rem;padding:.45rem .8rem;border-radius:999px;background:rgba(169,196,108,.14);color:var(--bud);border:1px solid rgba(169,196,108,.3)}
+.mybook.on{display:inline-flex}
+nav .btn{padding:.7em 1.2em;font-size:.88rem}
+
+/* ===== HERO ===== */
+#hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 50% at 70% 50%,color-mix(in oklab,var(--acc) 22%,transparent),transparent 70%);transition:background 1s}
+.hero-c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh;pointer-events:none}
+.hero-c .wrap{pointer-events:auto}
+.kicker{color:var(--cream2);display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.kicker span{opacity:.75}
+h1{font-family:var(--disp);font-weight:300;font-size:clamp(3.2rem,10.5vw,9.6rem);line-height:.88;letter-spacing:-.045em;max-width:12ch}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+h1 .w>span{display:inline-block}
+h1 em{font-style:normal;font-weight:800;color:var(--acc);transition:color 1s}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-sub{max-width:430px;color:var(--cream2);font-size:1.05rem;min-height:3.3em}
+.hero-sub b{color:var(--cream);font-weight:600}
+.morph-pill{display:flex;padding:5px;border-radius:999px;gap:4px}
+.morph-pill button{padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--cream2);display:flex;align-items:center;gap:.5rem;transition:background .4s,color .4s}
+.morph-pill button.on{background:var(--cream);color:var(--ink)}
+.morph-pill svg{width:16px;height:16px}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.scrollcue{position:absolute;right:4vw;top:50%;writing-mode:vertical-rl;color:var(--mute);display:flex;align-items:center;gap:1rem}
+.scrollcue i{display:block;width:1px;height:60px;background:linear-gradient(var(--cream),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== STATEMENT ===== */
+section{position:relative}
+.pad{padding:clamp(90px,14vh,170px) 0}
+.statement p{font-family:var(--disp);font-weight:300;font-size:clamp(2rem,5.2vw,4.6rem);line-height:1.04;letter-spacing:-.03em;max-width:17ch}
+.statement .sw{opacity:.16;transition:opacity .2s}
+.statement .sw.lit{opacity:1}
+.statement .sw.hl{color:var(--acc)}
+.statement-foot{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:4rem;color:var(--cream2);max-width:900px;margin-left:auto}
+.label{color:var(--acc);margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
+.label::before{content:"";width:22px;height:1px;background:currentColor}
+
+/* ===== MOOD DIAL ===== */
+.mood{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.mood h2,.sec-h{font-family:var(--disp);font-weight:300;font-size:clamp(2.4rem,5.4vw,4.8rem);line-height:.95;letter-spacing:-.035em}
+.mood h2 em,.sec-h em{font-style:normal;font-weight:800;color:var(--acc)}
+.dial-box{padding:2.2rem 2rem 2rem;text-align:center}
+#dial{width:100%;max-width:420px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#dial:active{cursor:grabbing}
+.dial-ends{display:flex;justify-content:space-between;max-width:420px;margin:-.4rem auto 0;color:var(--mute)}
+.mood-out{margin-top:1.6rem;padding:1.4rem;border-radius:16px;background:rgba(239,230,214,.04);border:1px solid var(--line);text-align:left;display:grid;gap:.5rem}
+.mood-out .mo-t{font-family:var(--disp);font-size:1.7rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.mood-out .mo-d{color:var(--cream2);font-size:.95rem}
+.mood-out .mo-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.6rem}
+.mood-out .mo-r{color:var(--acc)}
+.mood-copy p{color:var(--cream2);margin-top:1.4rem;max-width:440px}
+.mood-copy ul{list-style:none;margin-top:2rem;display:grid;gap:.2rem}
+.mood-copy li{display:flex;gap:1rem;padding:.9rem 0;border-top:1px solid var(--line);color:var(--mute);transition:color .4s}
+.mood-copy li.on{color:var(--cream)}
+.mood-copy li b{font-family:var(--mono);font-size:.7rem;font-weight:400;color:var(--acc);padding-top:.25rem}
+
+/* ===== OFFER PANELS ===== */
+.panels{display:flex;gap:12px;height:min(78vh,640px);margin-top:3.5rem}
+.panel{flex:1;position:relative;border-radius:var(--r);overflow:hidden;cursor:pointer;transition:flex 1s var(--ease);border:1px solid var(--line);min-width:0}
+.panel.open{flex:3.4}
+.panel .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.4s var(--ease),filter 1s}
+.panel:not(.open) .bg{filter:grayscale(.6) brightness(.55)}
+.panel.open .bg{transform:scale(1.04)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,10,8,.95) 8%,rgba(13,10,8,.2) 60%,transparent)}
+.panel .pc{position:absolute;inset:auto 0 0 0;padding:1.6rem;z-index:2}
+.panel .num{font-family:var(--mono);font-size:.75rem;color:var(--acc)}
+.panel h3{font-family:var(--disp);font-weight:600;font-size:clamp(1.3rem,2.2vw,2.1rem);letter-spacing:-.02em;line-height:1.05;margin:.4rem 0}
+.panel .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .9s var(--ease),opacity .6s;color:var(--cream2);max-width:430px}
+.panel.open .more{max-height:260px;opacity:1}
+.panel .more .btn{margin-top:1.1rem}
+.panel:not(.open) h3{writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;bottom:1.6rem;left:1.3rem;white-space:nowrap}
+.panel:not(.open) .num{position:absolute;top:-62vh}
+.ph-tag{position:absolute;top:1rem;right:1rem;z-index:2;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .6rem;border-radius:999px;background:rgba(13,10,8,.55);border:1px dashed rgba(239,230,214,.3);color:var(--cream2)}
+.panel:not(.open) .ph-tag{opacity:0}
+.ph-tag{transition:opacity .5s}
+.bg-coffee{background:radial-gradient(circle at 60% 40%,#6b4326,#2a1a0f 55%,#120c08)}
+.bg-space{background:radial-gradient(circle at 30% 30%,#3b3a28,#1a1812 60%,#0e0c09)}
+.bg-svg{position:absolute;inset:0;display:grid;place-items:center;opacity:.9}
+.steam path{animation:steam 4s ease-in-out infinite;stroke-dasharray:60;}
+.steam path:nth-child(2){animation-delay:.7s}.steam path:nth-child(3){animation-delay:1.4s}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}40%{opacity:.8}100%{stroke-dashoffset:-60;opacity:0}}
+
+/* ===== RESETS horizontal ===== */
+#resets{overflow:hidden}
+.rs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.rs-head p{color:var(--cream2);max-width:380px}
+.rs-track{display:flex;gap:20px;margin-top:3.5rem;padding-right:8vw;will-change:transform}
+.rs-card{flex:0 0 min(400px,80vw);height:min(62vh,520px);padding:2rem;display:flex;flex-direction:column;justify-content:space-between}
+.rs-card .rs-top{display:flex;justify-content:space-between;align-items:flex-start}
+.rs-ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(239,230,214,.06);border:1px solid var(--line)}
+.rs-ico svg{width:30px;height:30px;stroke:var(--rc);fill:none;stroke-width:1.5}
+.rs-card h3{font-family:var(--disp);font-weight:300;font-size:2.9rem;letter-spacing:-.035em;line-height:.95}
+.rs-card h3 b{font-weight:800;color:var(--rc);display:block}
+.rs-card p{color:var(--cream2);margin:1rem 0 1.4rem;font-size:.95rem}
+.rs-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{font-size:.72rem;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line);color:var(--cream2)}
+.rs-card .btn{align-self:flex-start}
+.rs-card .big{position:absolute;right:-.06em;bottom:-.22em;font-family:var(--disp);font-weight:800;font-size:12rem;line-height:1;color:var(--rc);opacity:.06;pointer-events:none}
+
+/* ===== SHELF ===== */
+.shelf-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:3.5rem}
+.spec{position:relative;border-radius:18px;overflow:hidden;background:#e9e6e1;cursor:zoom-in;aspect-ratio:1;color:var(--ink)}
+.spec img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.spec:hover img{transform:scale(1.06)}
+.spec .cap{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .8rem;border-radius:12px;background:rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.82rem;font-weight:600;transform:translateY(8px);opacity:.92;transition:transform .5s var(--ease)}
+.spec:hover .cap{transform:none;opacity:1}
+.spec .cap span{font-family:var(--mono);font-size:.62rem;font-weight:400;letter-spacing:.1em;opacity:.7}
+.s1{grid-column:span 5;grid-row:span 2;aspect-ratio:auto}.s2,.s3,.s4,.s5{grid-column:span 7}
+.shelf-grid .spec:nth-child(n+2){grid-column:span 7}
+.sg-a{grid-column:span 5!important;grid-row:span 2;aspect-ratio:auto!important}
+.sg-b{grid-column:span 7!important;aspect-ratio:2/1!important}
+.sg-c{grid-column:span 4!important}
+.shelf-note{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:2rem;padding:1.4rem 1.6rem}
+.shelf-note p{color:var(--cream2);font-size:.92rem;max-width:620px}
+.shelf-note b{color:var(--cream)}
+
+/* ===== DRIVE-THRU ===== */
+.dt{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}
+.clock{font-family:var(--disp);font-weight:200;font-size:clamp(5rem,16vw,14rem);line-height:.8;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.clock .c{color:var(--acc);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.35}}
+.dt-msg{font-size:1.25rem;color:var(--cream2);margin-top:1.4rem;max-width:520px}
+.dt-msg b{color:var(--cream)}
+.hours{padding:2rem;display:grid;gap:0}
+.hours .hr{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.hours .hr:last-of-type{border:0}
+.hours .hr b{font-weight:600}
+.hours .st{font-size:.75rem;padding:.3rem .7rem;border-radius:999px}
+.st.open{background:rgba(169,196,108,.15);color:var(--bud)}
+.st.closed{background:rgba(212,147,90,.15);color:var(--crema)}
+
+/* ===== VISIT ===== */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:3rem}
+.v-map{min-height:420px;position:relative;display:block;background:#17120e}
+.v-map svg{position:absolute;inset:0;width:100%;height:100%}
+.v-pin{position:absolute;left:54%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.v-pin .pl{padding:.6rem 1rem;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:700;font-size:.85rem;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.v-pin i{width:16px;height:16px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 8px color-mix(in oklab,var(--acc) 25%,transparent),0 0 0 18px color-mix(in oklab,var(--acc) 10%,transparent)}
+.v-map .open-map{position:absolute;left:1.2rem;bottom:1.2rem}
+.v-list{display:grid;gap:12px}
+.v-item{display:flex;gap:1.2rem;align-items:center;padding:1.4rem 1.5rem;text-align:left;width:100%;transition:transform .4s var(--ease)}
+.v-item:hover{transform:translateX(6px)}
+.v-item .vi{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;background:rgba(239,230,214,.06)}
+.v-item .vi svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.6}
+.v-item small{display:block;color:var(--mute);font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
+.v-item span{font-weight:600;font-size:1.05rem}
+
+/* ===== FRANCHISE ===== */
+.fr{padding:clamp(2.4rem,5vw,4.5rem);display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:end;background:linear-gradient(135deg,rgba(212,147,90,.18),rgba(169,196,108,.12)),var(--glass)}
+.fr h2{font-family:var(--disp);font-weight:300;font-size:clamp(2.6rem,6vw,5.4rem);line-height:.92;letter-spacing:-.04em}
+.fr h2 b{font-weight:800}
+.fr p{color:var(--cream2);margin-bottom:1.5rem}
+
+/* ===== FOOTER ===== */
+footer{padding:6rem 0 2rem;border-top:1px solid var(--line);margin-top:4rem;overflow:hidden}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.f-grid h4{font-family:var(--mono);font-weight:400;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:1.1rem}
+.f-grid ul{list-style:none;display:grid;gap:.55rem}
+.f-grid ul button,.f-grid ul a{color:var(--cream2);font-size:.92rem;text-align:left;transition:color .3s}
+.f-grid ul button:hover,.f-grid ul a:hover{color:var(--acc)}
+.f-brand img{height:34px;margin-bottom:1.2rem}
+.f-brand p{color:var(--cream2);font-size:.92rem;max-width:300px}
+.wordmark{font-family:var(--disp);font-weight:800;font-size:clamp(3rem,13.4vw,14rem);line-height:.9;letter-spacing:-.06em;margin-top:4rem;white-space:nowrap;background:linear-gradient(90deg,var(--crema),#efe6d6 50%,var(--bud));-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.f-bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--mute);font-size:.78rem;margin-top:2rem}
+
+/* ===== SPEED DIAL ===== */
+.sd{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.sd-items{display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.sd-it{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem .7rem .8rem;border-radius:16px;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .35s,transform .45s var(--ease);font-size:.88rem;text-align:left}
+.sd-it small{display:block;color:var(--mute);font-size:.72rem}
+.sd-it .ii{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.sd-it .ii svg{width:18px;height:18px}
+.sd.open .sd-items{pointer-events:auto}
+.sd.open .sd-it{opacity:1;transform:none}
+.sd.open .sd-it:nth-child(1){transition-delay:.1s}.sd.open .sd-it:nth-child(2){transition-delay:.05s}
+.sd-btn{display:flex;align-items:center;gap:.7rem;padding:.55rem .6rem .55rem 1.2rem;border-radius:999px;font-weight:600;font-size:.9rem}
+.sd-btn .pl{width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-size:1.4rem;transition:transform .45s var(--ease)}
+.sd.open .sd-btn .pl{transform:rotate(45deg)}
+
+/* ===== MODALS ===== */
+.ov{position:fixed;inset:0;z-index:120;background:rgba(6,5,4,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .4s}
+.ov.on{opacity:1;pointer-events:auto}
+.modal{width:min(720px,100%);max-height:calc(100svh - 32px);display:flex;flex-direction:column;transform:translateY(30px) scale(.98);transition:transform .55s var(--ease);background:rgba(24,19,15,.86)}
+.ov.on .modal{transform:none}
+.m-head{padding:1.4rem 1.6rem 1rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.m-head h3{font-family:var(--disp);font-weight:600;font-size:1.6rem;letter-spacing:-.02em;line-height:1.1}
+.m-head .mono{color:var(--acc);margin-bottom:.35rem}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:1.2rem;transition:background .3s}
+.x:hover{background:rgba(239,230,214,.08)}
+.prog{height:3px;background:rgba(239,230,214,.08);margin:0 1.6rem;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--crema),var(--bud));transition:width .6s var(--ease)}
+.m-body{padding:1.4rem 1.6rem;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.step{display:none;animation:stepIn .5s var(--ease)}
+.step.on{display:block}
+@keyframes stepIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.q{font-weight:600;margin:0 0 .8rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.q small{font-weight:400;color:var(--mute);font-size:.8rem}
+.q+*{margin-bottom:1.6rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.opt{display:flex;gap:.8rem;align-items:flex-start;padding:1rem;border-radius:14px;border:1px solid var(--line);background:rgba(239,230,214,.03);text-align:left;transition:border-color .3s,background .3s,transform .3s}
+.opt:hover{transform:translateY(-2px);border-color:rgba(239,230,214,.25)}
+.opt .bx{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);flex:none;margin-top:2px;display:grid;place-items:center;transition:all .3s}
+.opt.sq .bx{border-radius:6px}
+.opt.on{border-color:var(--acc);background:color-mix(in oklab,var(--acc) 10%,transparent)}
+.opt.on .bx{border-color:var(--acc);background:var(--acc)}
+.opt.on .bx::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.opt.sq.on .bx::after{width:10px;height:6px;border-radius:0;background:none;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px)}
+.opt b{display:block;font-size:.95rem}
+.opt small{color:var(--mute);font-size:.8rem;line-height:1.35;display:block;margin-top:.15rem}
+.other-in{margin-top:10px;display:none}
+.other-in.on{display:block}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.days::-webkit-scrollbar,.rs-track::-webkit-scrollbar,.m-body::-webkit-scrollbar{height:4px;width:4px}
+.days::-webkit-scrollbar-track,.rs-track::-webkit-scrollbar-track,.m-body::-webkit-scrollbar-track{background:transparent}
+.days::-webkit-scrollbar-thumb,.rs-track::-webkit-scrollbar-thumb,.m-body::-webkit-scrollbar-thumb{background:rgba(239,230,214,.18);border-radius:4px}
+.days,.rs-track,.m-body{scrollbar-color:rgba(239,230,214,.18) transparent}
+.day{flex:0 0 66px;padding:.7rem 0;border-radius:14px;border:1px solid var(--line);text-align:center;transition:all .3s}
+.day small{display:block;font-size:.68rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.day b{font-family:var(--disp);font-size:1.5rem;font-weight:600;display:block;line-height:1.2}
+.day.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.day.on small{color:#6a5f52}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slot{padding:.6rem 0;border-radius:10px;border:1px solid var(--line);font-family:var(--mono);font-size:.82rem;transition:all .3s}
+.slot:disabled{opacity:.25;cursor:not-allowed;text-decoration:line-through}
+.slot.on{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.slot-group{font-family:var(--mono);font-size:.66rem;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;margin:.9rem 0 .5rem}
+.stepper{display:flex;align-items:center;gap:1rem}
+.stepper button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-size:1.2rem}
+.stepper output{font-family:var(--disp);font-size:2rem;font-weight:600;min-width:2ch;text-align:center}
+.fld{display:grid;gap:.4rem;margin-bottom:1rem}
+.fld label{font-size:.85rem;color:var(--cream2)}
+input[type=text],input[type=tel],textarea{width:100%;padding:.9rem 1rem;border-radius:12px;border:1px solid var(--line);background:rgba(239,230,214,.04);color:var(--cream);font:inherit;outline:none;transition:border-color .3s}
+input:focus,textarea:focus{border-color:var(--acc)}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:.8rem;align-items:flex-start;font-size:.88rem;color:var(--cream2);cursor:pointer}
+.check input{accent-color:var(--acc);width:18px;height:18px;margin-top:2px}
+.m-foot{padding:1rem 1.6rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--line)}
+.m-foot .err{color:var(--crema);font-size:.85rem;flex:1}
+.m-foot .btns{display:flex;gap:.6rem}
+
+/* ticket */
+.ticket{display:grid;grid-template-columns:1fr auto;border-radius:18px;overflow:hidden;background:var(--cream);color:var(--ink);position:relative}
+.ticket .tl{padding:1.5rem}
+.ticket .tr{padding:1.5rem 1.3rem;border-left:2px dashed rgba(13,10,8,.25);display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:color-mix(in oklab,var(--acc) 30%,var(--cream))}
+.ticket::before,.ticket::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#18130f;right:calc(var(--tw,128px) - 11px)}
+.ticket::before{top:-11px}.ticket::after{bottom:-11px}
+.ticket .tk-k{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.ticket .tk-h{font-family:var(--disp);font-size:1.9rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:.2rem 0 1rem}
+.ticket .tk-g{display:grid;grid-template-columns:repeat(3,auto);gap:.8rem 1.6rem;justify-content:start}
+.ticket .tk-g b{display:block;font-size:.95rem}
+.ticket .ref{font-family:var(--mono);font-weight:500;font-size:.9rem;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.2em}
+.ticket .wink{width:46px;filter:invert(1)}
+.msg-prev{margin-top:1.2rem;padding:1rem 1.1rem;border-radius:14px;background:#0b1410;border:1px solid rgba(37,211,102,.25);font-size:.85rem;white-space:pre-wrap;color:#d5e9dc;max-height:170px;overflow:auto}
+.msg-prev-h{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;font-size:.8rem;color:var(--mute)}
+.done-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.btn-wa{background:#25d366;color:#05210f}
+.note-fine{font-size:.78rem;color:var(--mute);margin-top:.9rem}
+
+/* phone sheet */
+.sheet{width:min(420px,100%);padding:1.6rem;transform:translateY(30px);transition:transform .5s var(--ease)}
+.ov.on .sheet{transform:none}
+.sheet h3{font-family:var(--disp);font-size:1.5rem;font-weight:600}
+.sheet p{color:var(--mute);margin:.2rem 0 1.2rem;font-family:var(--mono);font-size:.85rem}
+.sheet .sh-b{display:grid;gap:8px}
+.sheet .sh-b a,.sheet .sh-b button{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.1rem;border-radius:14px;border:1px solid var(--line);background:rgba(239,230,214,.04);font-weight:600;transition:background .3s}
+.sheet .sh-b a:hover,.sheet .sh-b button:hover{background:rgba(239,230,214,.1)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:150;background:rgba(8,6,5,.94);display:none;touch-action:none}
+#lb.on{display:block}
+#lb .stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+#lb img{max-width:86vw;max-height:80vh;border-radius:12px;transform-origin:center;user-select:none;-webkit-user-drag:none;transition:transform .25s var(--ease)}
+#lb img.drag{transition:none}
+#lb .lb-bar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px}
+#lb .lb-bar button{width:40px;height:40px;border-radius:50%;font-size:1.1rem}
+#lb .lb-bar button:hover{background:rgba(239,230,214,.1)}
+#lb .lb-bar output{font-family:var(--mono);font-size:.78rem;min-width:52px;text-align:center}
+#lb .lb-x{position:absolute;top:18px;right:18px}
+#lb .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;font-size:1.4rem}
+#lb .lb-p{left:18px}#lb .lb-n{right:18px}
+#lb .lb-cap{position:absolute;top:24px;left:24px;font-weight:600}
+#lb .lb-cap small{display:block;color:var(--mute);font-family:var(--mono);font-size:.7rem;font-weight:400}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);z-index:300;padding:.8rem 1.2rem;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:600;font-size:.88rem;opacity:0;transition:all .45s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* intro (CSS only; uses the separate translate property so it never fights the nav's transform) */
+@keyframes navIn{from{translate:0 -110px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes wordUp{from{translate:0 110%}to{translate:0 0}}
+@keyframes riseIn{from{translate:0 30px;opacity:0}to{translate:0 0;opacity:1}}
+.intro #nav{animation:navIn 1s .2s var(--ease) backwards}
+.intro #h1 .w>span{animation:wordUp 1.3s var(--ease) backwards}
+.intro #h1 .w:nth-child(2)>span{animation-delay:.12s}.intro #h1 .w:nth-child(3)>span{animation-delay:.24s}
+.intro .kicker,.intro .hero-row>*{animation:riseIn 1.1s .35s var(--ease) backwards}
+.intro .hero-row>*:nth-child(2){animation-delay:.43s}.intro .hero-row>*:nth-child(3){animation-delay:.51s}
+
+/* reveal */
+.rv{transform:translateY(0);opacity:1}
+.js-anim .rv{opacity:0;transform:translateY(40px)}
+.js-anim .rv.in{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+
+@media (max-width:980px){
+  nav.top ul,.status{display:none}
+  .mood,.dt,.fr,.visit{grid-template-columns:1fr}
+  .statement-foot{grid-template-columns:1fr;gap:1.2rem}
+  .panels{flex-direction:column;height:auto}
+  .panel{flex:none!important;height:110px}
+  .panel.open{height:440px}
+  .panel:not(.open) h3{writing-mode:horizontal-tb;transform:none;position:static}
+  .panel:not(.open) .num{position:static}
+  .rs-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;margin-right:-4vw}
+  .rs-card{scroll-snap-align:start}
+  .shelf-grid{grid-template-columns:repeat(2,1fr)}
+  .shelf-grid .spec,.sg-a,.sg-b,.sg-c{grid-column:span 1!important;grid-row:auto!important;aspect-ratio:1!important}
+  .shelf-grid .sg-b{grid-column:span 2!important;aspect-ratio:2/1!important}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .scrollcue{display:none}
+  .sd-btn .tx{display:none}
+  .sd-btn{padding:.5rem}
+}
+@media (max-width:560px){
+  .row2{grid-template-columns:1fr}
+  .ticket .tk-g{grid-template-columns:repeat(2,auto)}
+  .hero-row{flex-direction:column;align-items:flex-start}
+  .f-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .js-anim .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="locked">
+<div class="grain"></div>
+
+<!-- AGE GATE + INTRO CURTAIN -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+  <div class="gate-in">
+    <img src="photos/bb-logo-wht-stacked.png" alt="Bean &amp; Bud">
+    <h2 id="gate-h">Before you come in,<br>are you <em>18 or older?</em></h2>
+    <p>Bean &amp; Bud sells cannabis accessories and CBD wellness products alongside the coffee.</p>
+    <div class="gate-btns">
+      <button class="btn btn-acc" id="gate-yes">Yes, I'm 18+ <span class="arr">→</span></button>
+      <button class="btn btn-ghost" id="gate-no">Not yet</button>
+    </div>
+    <div class="gate-no" id="gate-msg">All good. The coffee will still be here when you're 18 ;)</div>
+    <div class="gate-fine">By entering you confirm you are 18+ and agree to our terms.</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="top glass" id="nav">
+  <a href="#hero" class="logo" data-go><img src="photos/bb-logo-wht-horizontal.png" alt="Bean &amp; Bud"></a>
+  <ul>
+    <li><a href="#mood" data-go>Your mood</a></li>
+    <li><a href="#offer" data-go>What we do</a></li>
+    <li><a href="#resets" data-go>Resets</a></li>
+    <li><a href="#shelf" data-go>The shelf</a></li>
+    <li><a href="#visit" data-go>Visit</a></li>
+  </ul>
+  <div class="nav-r">
+    <span class="status"><i class="dot"></i><span id="nav-status">Drive-thru open</span></span>
+    <button class="mybook" id="mybook"></button>
+    <button class="btn btn-acc" data-book>Book a Reset</button>
+  </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-glow"></div>
+  <div class="scrollcue mono"><i></i>Scroll</div>
+  <div class="hero-c">
+    <div class="wrap">
+      <div class="kicker mono"><span>Coffee</span>·<span>Wellness</span>·<span>Food</span>·<span>Culture</span>·<span>Community</span></div>
+      <h1 id="h1"><span class="w"><span>Energy,</span></span> <span class="w"><span>then</span></span> <span class="w"><span><em>balance.</em></span></span></h1>
+      <div class="hero-row">
+        <p class="hero-sub" id="hero-sub"><b>The bean.</b> Speciality coffee for when you want to get going.</p>
+        <div class="morph-pill glass" role="tablist" aria-label="Bean or Bud">
+          <button class="on" data-morph="0" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(30 12 12)"/><path d="M8 18c3-3 1-9 8-12" /></svg>Bean</button>
+          <button data-morph="1" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V12M12 12c0-4 0-7 0-9 1.5 2.5 2 6 0 9zM12 12c-3-1-6-3-7-6 3 0 6 2 7 6zM12 12c3-1 6-3 7-6-3 0-6 2-7 6zM12 13c-3 1-6 1-8 0 2-2 5-2 8 0zM12 13c3 1 6 1 8 0-2-2-5-2-8 0z"/></svg>Bud</button>
+        </div>
+        <div class="hero-cta">
+          <button class="btn btn-acc" data-book>Book a Reset <span class="arr">→</span></button>
+          <a class="btn btn-ghost" href="https://portal.beanandbud.co.za" target="_blank" rel="noopener">Order now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement pad" id="about">
+  <div class="wrap">
+    <div class="label mono">Who we are</div>
+    <p id="stmt">Not your usual coffee shop. Not your usual wellness store. A place that moves from morning coffee to wellness discovery to relaxed social occasions.</p>
+    <div class="statement-foot">
+      <div class="rv">Bean &amp; Bud brings speciality coffee, CBD wellness, good food and social experiences together under one roof on Witkoppen Road. Created for people who want more from the places they visit.</div>
+      <div class="rv">At its heart, it's about two things: <b style="color:var(--crema)">energy</b> and <b style="color:var(--bud)">balance</b>. So we built the whole site around a simple question. How are you feeling today?</div>
+    </div>
+  </div>
+</section>
+
+<!-- MOOD DIAL (signature) -->
+<section class="pad" id="mood" style="padding-top:0">
+  <div class="wrap mood">
+    <div class="mood-copy">
+      <div class="label mono">The mood dial</div>
+      <h2 class="sec-h">Turn it to how you <em>feel.</em></h2>
+      <p>Drag the dial between the bean and the bud. The whole page shifts with you, and we'll match you to a Reset you can book in under a minute.</p>
+      <ul id="mood-list">
+        <li data-z="0"><b>01</b>Coffee when you want to get going.</li>
+        <li data-z="1"><b>02</b>Good food when you need to refuel.</li>
+        <li data-z="2"><b>03</b>A great space when you want somewhere to be.</li>
+        <li data-z="3"><b>04</b>Wellness when you want to reset.</li>
+      </ul>
+    </div>
+    <div class="dial-box glass rv">
+      <svg id="dial" viewBox="0 0 400 230" aria-label="Energy to balance dial" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15">
+        <defs>
+          <linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#d4935a"/><stop offset="1" stop-color="#a9c46c"/></linearGradient>
+        </defs>
+        <g id="ticks"></g>
+        <path d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="rgba(239,230,214,.08)" stroke-width="18" stroke-linecap="round"/>
+        <path id="arc" d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="url(#dg)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="15 100"/>
+        <g id="knob"><circle r="22" fill="#efe6d6"/><circle r="8" fill="var(--acc)" id="knob-dot"/></g>
+        <text x="200" y="168" text-anchor="middle" font-family="Bricolage Grotesque" font-size="54" font-weight="300" fill="#efe6d6" id="dial-val">15</text>
+        <text x="200" y="196" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#8d8273" id="dial-lab">ENERGY</text>
+      </svg>
+      <div class="dial-ends mono"><span>☕ Bean</span><span>Bud 🌿</span></div>
+      <div class="mood-out" aria-live="polite">
+        <div class="mono mo-r" id="mo-r">Your match · Morning Reset</div>
+        <div class="mo-t" id="mo-t">Get going.</div>
+        <div class="mo-d" id="mo-d">A proper coffee, something fresh, and a table where the day starts on your terms.</div>
+        <div class="mo-row"><span class="chip" id="mo-when">Best from 08:00</span><button class="btn btn-acc" id="mo-book">Book this Reset <span class="arr">→</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER PANELS -->
+<section class="pad" id="offer" style="padding-top:0">
+  <div class="wrap">
+    <div class="label mono">What we offer</div>
+    <h2 class="sec-h rv">A different kind <em>of everyday.</em></h2>
+    <div class="panels" id="panels">
+      <article class="panel open" data-svc="Coffee & Food">
+        <div class="bg bg-coffee"><div class="bg-svg">
+          <svg viewBox="0 0 200 200" width="46%" fill="none" stroke="#efe6d6" stroke-width="2" stroke-linecap="round" opacity=".85"><g class="steam"><path d="M80 60c-8-12 8-18 0-32"/><path d="M100 62c-8-12 8-18 0-32"/><path d="M120 60c-8-12 8-18 0-32"/></g><path d="M50 80h100v40a50 50 0 0 1-100 0z"/><path d="M150 92h10a16 16 0 0 1 0 32h-14"/><path d="M40 176h120"/><path d="M78 98c10 8 34 8 44 0M86 110c8 5 20 5 28 0" stroke="#d4935a"/></svg>
+        </div></div>
+        <span class="ph-tag">Your café photo here</span>
+        <div class="pc"><span class="num">01</span><h3>Coffee &amp; Food</h3>
+          <div class="more"><p>Quality coffee and fresh food. A morning ritual. A quick stop. A favourite table.</p><button class="btn btn-acc" data-book="Morning Reset">Book a table <span class="arr">→</span></button></div></div>
+      </article>
+      <article class="panel" data-svc="CBD & Wellness">
+        <div class="bg" style="background-image:url(photos/p4.jpg)"></div>
+        <div class="pc"><span class="num">02</span><h3>CBD &amp; Wellness</h3>
+          <div class="more"><p>Discovery, education and retail in a contemporary, approachable format. Section 21 compliant. SAHPRA registered.</p><a class="btn btn-acc" href="https://portal.beanandbud.co.za" target="_blank" rel="noopener">Explore the range <span class="arr">→</span></a></div></div>
+      </article>
+      <article class="panel" data-svc="A Social Space">
+        <div class="bg bg-space"><div class="bg-svg"><svg viewBox="0 0 200 200" width="50%" fill="none" stroke="#efe6d6" stroke-width="2" opacity=".75"><rect x="30" y="110" width="140" height="10" rx="4"/><path d="M50 120v50M150 120v50"/><circle cx="70" cy="80" r="14"/><circle cx="130" cy="80" r="14"/><path d="M48 110c0-12 10-18 22-18s22 6 22 18M108 110c0-12 10-18 22-18s22 6 22 18"/><path d="M96 100h8v10h-8z" stroke="#a9c46c"/></svg></div></div>
+        <span class="ph-tag">Your space photo here</span>
+        <div class="pc"><span class="num">03</span><h3>A Social Space</h3>
+          <div class="more"><p>A meeting place. A workspace. Somewhere to catch up, take five or simply watch the world go by.</p><button class="btn btn-acc" data-book="Business Reset">Book a spot <span class="arr">→</span></button></div></div>
+      </article>
+      <article class="panel" data-svc="Resets">
+        <div class="bg" style="background-image:url(photos/p2.jpg)"></div>
+        <div class="pc"><span class="num">04</span><h3>Resets</h3>
+          <div class="more"><p>Morning, Creative, Sunday, Business and Seasonal Resets. Evolving reasons to return, and community in every visit.</p><a class="btn btn-acc" href="#resets" data-go>See the Resets <span class="arr">→</span></a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RESETS -->
+<section id="resets" class="pad">
+  <div class="wrap">
+    <div class="rs-head">
+      <div><div class="label mono">Bookable Resets</div><h2 class="sec-h rv">Five ways <em>to reset.</em></h2></div>
+      <p class="rv">Each Reset is a reason to come back. Pick one, choose your time, and we'll hold the table.</p>
+    </div>
+  </div>
+  <div class="wrap" style="width:auto;margin-left:max(4vw,calc((100vw - 1240px)/2))">
+    <div class="rs-track" id="rs-track"></div>
+  </div>
+</section>
+
+<!-- SHELF -->
+<section class="pad" id="shelf" style="padding-top:0">
+  <div class="wrap">
+    <div class="rs-head">
+      <div><div class="label mono">The shelf</div><h2 class="sec-h rv">Accessories, <em>curated.</em></h2></div>
+      <p class="rv">A few things from the shelf, shot in-house. Tap any photo to zoom in.</p>
+    </div>
+    <div class="shelf-grid" id="shelf-grid"></div>
+    <div class="shelf-note glass rv">
+      <p><b>Drive-thru or in-store.</b> Browse the full range online and collect at the window, any hour. CBD and cannabis accessories are for adults 18+ only.</p>
+      <a class="btn btn-acc" href="https://portal.beanandbud.co.za" target="_blank" rel="noopener">Order now <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- DRIVE THRU -->
+<section class="pad" id="drive" style="padding-top:0">
+  <div class="wrap dt">
+    <div>
+      <div class="label mono">Drive-thru · Africa/Johannesburg</div>
+      <div class="clock" id="clock">00<span class="c">:</span>00</div>
+      <p class="dt-msg" id="dt-msg">It's late in Noordhang. <b>The drive-thru is open.</b></p>
+    </div>
+    <div class="hours glass rv">
+      <div class="mono" style="color:var(--mute);margin-bottom:.4rem">Opening hours</div>
+      <div class="hr"><div><b>Drive-thru</b><div style="color:var(--mute);font-size:.85rem">Every day</div></div><div style="text-align:right">24 hours <div><span class="st open">Open now</span></div></div></div>
+      <div class="hr"><div><b>In-store</b><div style="color:var(--mute);font-size:.85rem">Mon to Sun</div></div><div style="text-align:right">08:00 – 22:00<div><span class="st" id="store-st">…</span></div></div></div>
+      <button class="btn btn-acc" data-book style="margin-top:1.2rem;justify-content:center">Book a table inside <span class="arr">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="pad" id="visit" style="padding-top:0">
+  <div class="wrap">
+    <div class="label mono">Find us</div>
+    <h2 class="sec-h rv">Come say <em>howzit.</em></h2>
+    <div class="visit">
+      <a class="v-map glass" id="map" target="_blank" rel="noopener">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(239,230,214,.05)"/></pattern></defs>
+          <rect width="600" height="420" fill="url(#g)"/>
+          <path d="M-20 210 C150 180 300 200 620 170" stroke="rgba(239,230,214,.22)" stroke-width="14" fill="none"/>
+          <path d="M-20 210 C150 180 300 200 620 170" stroke="rgba(13,10,8,.9)" stroke-width="2" stroke-dasharray="10 10" fill="none"/>
+          <path d="M210 -20 C230 120 220 300 260 440" stroke="rgba(239,230,214,.1)" stroke-width="9" fill="none"/>
+          <path d="M420 -20 C400 140 440 300 430 440" stroke="rgba(239,230,214,.08)" stroke-width="7" fill="none"/>
+          <path d="M0 330 C200 320 380 350 600 310" stroke="rgba(239,230,214,.06)" stroke-width="6" fill="none"/>
+          <text x="40" y="196" fill="rgba(239,230,214,.4)" font-family="JetBrains Mono" font-size="11" letter-spacing="3">WITKOPPEN RD</text>
+        </svg>
+        <div class="v-pin"><div class="pl">Bean &amp; Bud · 88 Witkoppen Rd</div><i></i></div>
+        <span class="btn btn-ghost open-map">Open in Google Maps ↗</span>
+      </a>
+      <div class="v-list">
+        <a class="v-item glass" id="addr" target="_blank" rel="noopener"><div class="vi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><small>Address</small><span>88 Witkoppen Rd, Noordhang, 2188</span></div></a>
+        <button class="v-item glass" data-phone><div class="vi"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><small>Phone</small><span>067 980 8986</span></div></button>
+        <a class="v-item glass" id="mail" target="_blank" rel="noopener"><div class="vi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><small>Email</small><span>howzit@beanandbud.co.za</span></div></a>
+        <a class="v-item glass" id="wa1" target="_blank" rel="noopener"><div class="vi"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></div><div><small>WhatsApp</small><span>Message the team</span></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRANCHISE -->
+<section class="pad" id="franchise" style="padding-top:0">
+  <div class="wrap">
+    <div class="fr glass rv">
+      <div><div class="label mono">Franchise opportunities</div><h2>Own a <b>Bean&nbsp;&amp;&nbsp;Bud.</b></h2></div>
+      <div><p>The concept is scalable, with enough personality to respond to the community around each location. We're growing and looking for the right partners.</p><a class="btn btn-acc" id="fr-btn" target="_blank" rel="noopener">Apply now <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand"><img src="photos/bb-logo-wht-horizontal.png" alt="Bean &amp; Bud"><p>Speciality coffee, CBD wellness, good food and a space to be. 88 Witkoppen Rd, Noordhang.</p></div>
+      <div><h4>Book a Reset</h4><ul id="f-resets"></ul></div>
+      <div><h4>What we do</h4><ul>
+        <li><button data-book="Morning Reset" data-note="Coffee & Food">Coffee &amp; Food</button></li>
+        <li><a href="https://portal.beanandbud.co.za" target="_blank" rel="noopener">CBD &amp; Wellness</a></li>
+        <li><a href="https://portal.beanandbud.co.za" target="_blank" rel="noopener">Cannabis accessories</a></li>
+        <li><button data-book="Business Reset" data-note="A Social Space">A Social Space</button></li>
+        <li><a href="#drive" data-go>24hr Drive-thru</a></li>
+        <li><a href="#franchise" data-go>Franchise</a></li>
+      </ul></div>
+      <div><h4>Visit</h4><ul>
+        <li><a id="f-addr" target="_blank" rel="noopener">88 Witkoppen Rd, Noordhang</a></li>
+        <li><button data-phone>067 980 8986</button></li>
+        <li><a id="f-mail" target="_blank" rel="noopener">howzit@beanandbud.co.za</a></li>
+        <li><span style="color:var(--mute);font-size:.92rem">Drive-thru 24 hrs · In-store 08:00–22:00</span></li>
+      </ul></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Stay curious ;)</div>
+    <div class="f-bot"><span>© 2026 Bean &amp; Bud. 18+ only. Enjoy responsibly.</span><span>Sample concept by ISO Ltd</span></div>
+  </div>
+</footer>
+
+<!-- SPEED DIAL -->
+<div class="sd" id="sd">
+  <div class="sd-items">
+    <a class="sd-it glass" id="sd-wa" target="_blank" rel="noopener"><span class="ii" style="background:#25d366"><svg viewBox="0 0 24 24" fill="none" stroke="#05210f" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></span><span>WhatsApp<small>067 980 8986</small></span></a>
+    <button class="sd-it glass" data-phone><span class="ii" style="background:var(--cream)"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a08" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span>Call<small>067 980 8986</small></span></button>
+    <a class="sd-it glass" id="sd-mail" target="_blank" rel="noopener"><span class="ii" style="background:var(--crema)"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a08" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Email<small>howzit@beanandbud.co.za</small></span></a>
+  </div>
+  <button class="sd-btn glass" id="sd-btn" aria-expanded="false"><span class="tx">Contact us</span><span class="pl">+</span></button>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="ov" id="bk-ov" data-lenis-prevent>
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="bk-h">
+    <div class="m-head">
+      <div><div class="mono" id="bk-stepn">Step 1 of 4</div><h3 id="bk-h">Choose your Reset</h3></div>
+      <button class="x" data-close aria-label="Close">×</button>
+    </div>
+    <div class="prog"><i id="bk-prog"></i></div>
+    <div class="m-body">
+      <!-- step 1 -->
+      <div class="step on" data-s="1">
+        <div class="q">What kind of visit? <small>Pick one</small></div>
+        <div class="opts" id="bk-resets"></div>
+        <div class="other-in" id="bk-other-w"><input type="text" id="bk-other" placeholder="Tell us what you have in mind"></div>
+        <div class="q">How many people?</div>
+        <div class="stepper"><button type="button" id="g-min" aria-label="Fewer">−</button><output id="g-out">2</output><button type="button" id="g-plus" aria-label="More">+</button><span style="color:var(--mute);font-size:.85rem" id="g-hint">guests</span></div>
+      </div>
+      <!-- step 2 -->
+      <div class="step" data-s="2">
+        <div class="q">Which day? <small id="day-month"></small></div>
+        <div class="days" id="bk-days"></div>
+        <div class="q">What time? <small>In-store 08:00 to 22:00</small></div>
+        <div id="bk-slots"></div>
+        <div class="q" style="margin-top:1.4rem">Where would you like to sit? <small>We'll do our best</small></div>
+        <div class="opts" id="bk-seat"></div>
+      </div>
+      <!-- step 3 -->
+      <div class="step" data-s="3">
+        <div class="row2">
+          <div class="fld"><label for="bk-name">Your name</label><input type="text" id="bk-name" autocomplete="name" placeholder="First name is fine"></div>
+          <div class="fld"><label for="bk-phone">WhatsApp number</label><input type="tel" id="bk-phone" autocomplete="tel" placeholder="e.g. 082 123 4567"></div>
+        </div>
+        <div class="fld"><label for="bk-note">Anything we should know? <span style="color:var(--mute)">(optional)</span></label><textarea id="bk-note" placeholder="Celebrating something, laptop plug needed, first time trying CBD…"></textarea></div>
+        <label class="check"><input type="checkbox" id="bk-18"> Everyone in my group is 18 or older.</label>
+      </div>
+      <!-- step 4 -->
+      <div class="step" data-s="4">
+        <div class="ticket" id="ticket"></div>
+        <div class="msg-prev-h"><span>WhatsApp message to Bean &amp; Bud</span><button class="mono" id="bk-copy" style="color:var(--acc)">Copy</button></div>
+        <div class="msg-prev" id="bk-msg"></div>
+        <div class="done-actions">
+          <a class="btn btn-wa" id="bk-wa" target="_blank" rel="noopener">Send on WhatsApp <span class="arr">→</span></a>
+          <button class="btn btn-ghost" id="bk-ics">Add to calendar</button>
+        </div>
+        <p class="note-fine">Your request goes to the team on WhatsApp and they'll confirm your table. No payment needed to book.</p>
+      </div>
+    </div>
+    <div class="m-foot">
+      <span class="err" id="bk-err"></span>
+      <div class="btns"><button class="btn btn-ghost" id="bk-back">Back</button><button class="btn btn-acc" id="bk-next">Continue <span class="arr">→</span></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE SHEET -->
+<div class="ov" id="ph-ov" data-lenis-prevent>
+  <div class="sheet glass" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h3>Call Bean &amp; Bud</h3><p>067 980 8986</p></div><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="sh-b">
+      <a href="tel:+27679808986">Call now <span>↗</span></a>
+      <button id="ph-copy">Copy number <span>⧉</span></button>
+      <a id="ph-wa" target="_blank" rel="noopener">WhatsApp instead <span>→</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lb" aria-modal="true" role="dialog" data-lenis-prevent>
+  <div class="stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-cap" id="lb-cap"></div>
+  <button class="x lb-x" id="lb-x" aria-label="Close">×</button>
+  <button class="lb-nav lb-p glass" id="lb-p" aria-label="Previous">‹</button>
+  <button class="lb-nav lb-n glass" id="lb-n" aria-label="Next">›</button>
+  <div class="lb-bar glass"><button id="lb-out" aria-label="Zoom out">−</button><output id="lb-pct">100%</output><button id="lb-in" aria-label="Zoom in">+</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ===== DATA ===== */
+const PHONE='27679808986', EMAIL='howzit@beanandbud.co.za', ADDR='Bean & Bud, 88 Witkoppen Rd, Noordhang 2188';
+const MAPS='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ADDR);
+const gmail=(su,body='')=>`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+const RESETS=[
+ {k:'Morning Reset',w:'Morning',c:'#d4935a',d:'A proper coffee, something fresh, and a table where the day starts on your terms.',when:'Best 08:00 – 11:00',tags:['Coffee','Breakfast','Solo or two'],ico:'<circle cx="12" cy="14" r="4"/><path d="M12 4v3M4 14H2M22 14h-2M5.6 7.6l2 2M18.4 7.6l-2 2M3 20h18"/>'},
+ {k:'Creative Reset',w:'Creative',c:'#e0b565',d:'Bring the sketchbook or the half-finished idea. Good light, good coffee, no rush.',when:'Best 10:00 – 16:00',tags:['Work spot','Long stay','Refills'],ico:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'},
+ {k:'Sunday Reset',w:'Sunday',c:'#a9c46c',d:'Slow food, easy company and a wellness corner to explore. The week can wait.',when:'Sundays, all day',tags:['Groups','Food','Wellness'],ico:'<path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 21V9M12 13l-3-3M12 15l3-3"/>'},
+ {k:'Business Reset',w:'Business',c:'#c9b99b',d:'Meet a client, close a deal or clear the inbox. A table that works as hard as you do.',when:'Weekdays 09:00 – 17:00',tags:['Meetings','Wi-fi','Coffee on tap'],ico:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'},
+ {k:'Seasonal Reset',w:'Seasonal',c:'#8fb7a6',d:'Limited-run menus and moments that change with the season. Ask what\'s on now.',when:'Changes each season',tags:['Limited','Events','Community'],ico:'<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="3"/>'},
+];
+const SHELF=[
+ {f:'p19.jpg',t:'Aluminium grinder',k:'Grinders',cls:'sg-a'},
+ {f:'p8.jpg',t:'RAW papers range',k:'Papers',cls:'sg-b'},
+ {f:'p7.jpg',t:'OCB slim papers',k:'Papers',cls:'sg-c'},
+ {f:'p20.jpg',t:'Clipper lighters',k:'Lighters',cls:'sg-c'},
+ {f:'p9.jpg',t:'Juicy flavoured papers',k:'Papers',cls:'sg-c'},
+ {f:'p5.jpg',t:'RAW tray keyring',k:'Accessories',cls:'sg-c'},
+ {f:'p1.jpg',t:'Pre-rolled cone',k:'Cones',cls:'sg-c'},
+ {f:'p6.jpg',t:'RAW Classic',k:'Papers',cls:'sg-c'},
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+document.documentElement.classList.add('js-anim');
+
+/* links */
+['#map','#addr','#f-addr'].forEach(s=>$(s).href=MAPS);
+['#mail','#sd-mail','#f-mail'].forEach(s=>$(s).href=gmail('Hello from the website'));
+$('#fr-btn').href=gmail('Franchise enquiry','Hi Bean & Bud team,\n\nI\'m interested in owning a Bean & Bud. A bit about me:\n\n');
+['#wa1','#sd-wa','#ph-wa'].forEach(s=>$(s).href=wa('Hi Bean & Bud, I have a question.'));
+
+/* ===== JOBURG TIME ===== */
+function jhb(){const p=new Intl.DateTimeFormat('en-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit',hour12:false,weekday:'short',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return {h:+o.hour%24,m:+o.minute,date:`${o.year}-${o.month}-${o.day}`}}
+function tick(){const t=jhb();const hh=String(t.h).padStart(2,'0'),mm=String(t.m).padStart(2,'0');$('#clock').innerHTML=`${hh}<span class="c">:</span>${mm}`;
+ const open=t.h>=8&&t.h<22;const st=$('#store-st');st.textContent=open?'Open now':'Opens 08:00';st.className='st '+(open?'open':'closed');
+ const part=t.h<5?'It\'s the small hours':t.h<12?'It\'s morning':t.h<17?'It\'s the afternoon':t.h<21?'It\'s evening':'It\'s late';
+ $('#dt-msg').innerHTML=`${part} in Noordhang. <b>The drive-thru is open.</b> ${open?'And the doors are open until 22:00.':'The doors open again at 08:00.'}`;
+ $('#nav-status').textContent=open?`Open · in-store till 22:00`:'Drive-thru open 24/7';}
+tick();setInterval(tick,15000);
+
+/* ===== AGE GATE ===== */
+const gate=$('#gate');
+function enter(){gate.classList.add('gone');document.body.classList.remove('locked');setTimeout(()=>{gate.style.display='none';introAnim()},1100);}
+if(localStorage.getItem('bb18')==='1'){gate.style.display='none';document.body.classList.remove('locked');requestAnimationFrame(introAnim)}
+$('#gate-yes').onclick=()=>{localStorage.setItem('bb18','1');enter()};
+$('#gate-no').onclick=()=>{$('#gate-msg').style.display='block'};
+
+/* ===== SMOOTH SCROLL ===== */
+let lenis=null;
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){lenis=new Lenis({lerp:.09});
+ if(window.gsap&&window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
+const goTo=t=>{const el=typeof t==='string'?$(t):t;if(!el)return;lenis?lenis.scrollTo(el,{offset:-20,duration:1.4}):el.scrollIntoView({behavior:'smooth'})};
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goTo(a.getAttribute('href'))}));
+const lock=on=>{document.body.classList.toggle('locked',on);lenis&&(on?lenis.stop():lenis.start())};
+
+/* nav hide on scroll down */
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('hide',y>ly&&y>300);ly=y},{passive:true});
+
+/* glass pointer glow */
+document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')});
+
+/* ===== INTRO / REVEALS ===== */
+function introAnim(){document.body.classList.add('intro')}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* scroll-filled statement */
+(function(){const p=$('#stmt');const hl=['energy','coffee','wellness','social'];p.innerHTML=p.textContent.split(' ').map(w=>`<span class="sw${/coffee|wellness|social/i.test(w)?' hl':''}">${w}</span>`).join(' ');const ws=$$('#stmt .sw');
+ function upd(){const r=p.getBoundingClientRect();const prog=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(prog*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))}
+ addEventListener('scroll',upd,{passive:true});upd();})();
+
+/* ===== OFFER PANELS ===== */
+$$('.panel').forEach(p=>{p.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)openPanel(p)});p.addEventListener('click',()=>openPanel(p))});
+function openPanel(p){$$('.panel').forEach(x=>x.classList.toggle('open',x===p))}
+
+/* ===== RESETS ===== */
+$('#rs-track').innerHTML=RESETS.map(r=>`<article class="rs-card glass" style="--rc:${r.c}">
+ <div class="rs-top"><div class="rs-ico"><svg viewBox="0 0 24 24">${r.ico}</svg></div><span class="mono" style="color:var(--mute)">${r.when}</span></div>
+ <div><h3>${r.w}<b>Reset.</b></h3><p>${r.d}</p><div class="rs-meta">${r.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+ <button class="btn btn-acc" style="background:${r.c};box-shadow:0 10px 40px -12px ${r.c}" data-book="${r.k}">Book ${r.w} <span class="arr">→</span></button></div>
+ <span class="big">${r.w[0]}</span></article>`).join('');
+$('#f-resets').innerHTML=RESETS.map(r=>`<li><button data-book="${r.k}">${r.k}</button></li>`).join('')+`<li><button data-book="Just a table">Just a table</button></li>`;
+if(window.gsap&&window.ScrollTrigger&&matchMedia('(min-width:981px)').matches){gsap.registerPlugin(ScrollTrigger);
+ const tr=$('#rs-track');gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+innerWidth*.08),ease:'none',scrollTrigger:{trigger:'#resets',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth*.6),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.spec').forEach((s,i)=>gsap.from(s,{y:60,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 92%'}}));}
+
+/* ===== SHELF ===== */
+$('#shelf-grid').innerHTML=SHELF.map((s,i)=>`<figure class="spec ${s.cls}" data-i="${i}"><img src="photos/${s.f}" alt="${s.t}" loading="lazy"><figcaption class="cap">${s.t}<span>${s.k}</span></figcaption></figure>`).join('');
+
+/* ===== MOOD DIAL ===== */
+(function(){const svg=$('#dial'),knob=$('#knob'),arc=$('#arc');let v=15,drag=false;
+ const ZONES=[{t:'Get going.',r:'Morning Reset',d:'A proper coffee, something fresh, and a table where the day starts on your terms.',lab:'ENERGY'},
+ {t:'Refuel.',r:'Business Reset',d:'Good food, strong coffee and a table that works as hard as you do. Meetings welcome.',lab:'REFUEL'},
+ {t:'Somewhere to be.',r:'Creative Reset',d:'Catch up, take five or just watch the world go by. Stay as long as the idea needs.',lab:'SPACE'},
+ {t:'Reset.',r:'Sunday Reset',d:'Slow down, explore the wellness corner, let the week go. Balance, served easy.',lab:'BALANCE'}];
+ let ticks='';for(let i=0;i<=40;i++){const a=Math.PI-(i/40)*Math.PI,r1=i%10?184:178,r2=192;ticks+=`<line x1="${200+Math.cos(a)*r1}" y1="${200-Math.sin(a)*r1}" x2="${200+Math.cos(a)*r2}" y2="${200-Math.sin(a)*r2}" stroke="rgba(239,230,214,${i%10?.15:.4})" stroke-width="1.5"/>`}$('#ticks').innerHTML=ticks;
+ const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return '#'+A.map((c,i)=>Math.round(c+(B[i]-c)*t).toString(16).padStart(2,'0')).join('')};
+ function set(n){v=Math.max(0,Math.min(100,Math.round(n)));const a=Math.PI-(v/100)*Math.PI;knob.setAttribute('transform',`translate(${200+Math.cos(a)*160} ${200-Math.sin(a)*160})`);arc.setAttribute('stroke-dasharray',`${v} 100`);$('#dial-val').textContent=v;svg.setAttribute('aria-valuenow',v);
+  const col=mix('#d4935a','#a9c46c',v/100);document.documentElement.style.setProperty('--acc',col);
+  const z=Math.min(3,Math.floor(v/25));const Z=ZONES[z];$('#dial-lab').textContent=Z.lab;
+  if(svg._z!==z){svg._z=z;$('#mo-t').textContent=Z.t;$('#mo-d').textContent=Z.d;$('#mo-r').textContent='Your match · '+Z.r;$('#mo-when').textContent=RESETS.find(r=>r.k===Z.r).when;$('#mo-book').dataset.book=Z.r;$$('#mood-list li').forEach(li=>li.classList.toggle('on',+li.dataset.z===z))}
+  window.__heroMix&&window.__heroMix(v/100);}
+ function fromEvt(e){const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*400-200,y=200-(e.clientY-r.top)/r.height*230;let a=Math.atan2(Math.max(y,0),x);set((1-a/Math.PI)*100)}
+ svg.addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId);fromEvt(e)});
+ svg.addEventListener('pointermove',e=>drag&&fromEvt(e));svg.addEventListener('pointerup',()=>drag=false);
+ svg.addEventListener('keydown',e=>{if(['ArrowRight','ArrowUp'].includes(e.key)){set(v+5);e.preventDefault()}if(['ArrowLeft','ArrowDown'].includes(e.key)){set(v-5);e.preventDefault()}});
+ set(15);window.__dialApply=()=>set(v);})();
+
+/* ===== SPEED DIAL ===== */
+const sd=$('#sd');$('#sd-btn').onclick=e=>{e.stopPropagation();const o=sd.classList.toggle('open');$('#sd-btn').setAttribute('aria-expanded',o);$('#sd-btn .tx').textContent=o?'Close':'Contact us'};
+document.addEventListener('click',e=>{if(!sd.contains(e.target)&&sd.classList.contains('open')){sd.classList.remove('open');$('#sd-btn .tx').textContent='Contact us'}});
+
+/* ===== MODALS ===== */
+function openOv(id){$(id).classList.add('on');lock(true)}
+function closeOv(id){$(id).classList.remove('on');lock(false)}
+$$('[data-close]').forEach(b=>b.onclick=()=>closeOv('#'+b.closest('.ov').id));
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOv('#'+o.id)}));
+document.addEventListener('click',e=>{const p=e.target.closest('[data-phone]');if(p){e.preventDefault();sd.classList.remove('open');openOv('#ph-ov')}});
+$('#ph-copy').onclick=()=>{navigator.clipboard?.writeText('067 980 8986');toast('Number copied')};
+
+/* ===== BOOKING ===== */
+const B={step:1,reset:null,other:'',guests:2,day:null,time:null,seat:'No preference'};
+const SEATS=[['Quiet corner','Calm, good for focus'],['Social table','Bring the crew'],['Work spot','Near a plug, laptop-friendly'],['No preference','Surprise me']];
+const opts1=[...RESETS.map(r=>[r.k,r.when]),['Just a table','No theme, just a good seat'],['Other','Something else in mind']];
+$('#bk-resets').innerHTML=opts1.map(([k,s])=>`<button type="button" class="opt" data-v="${k}"><span class="bx"></span><span><b>${k}</b><small>${s}</small></span></button>`).join('');
+$('#bk-seat').innerHTML=SEATS.map(([k,s])=>`<button type="button" class="opt" data-v="${k}"><span class="bx"></span><span><b>${k}</b><small>${s}</small></span></button>`).join('');
+$('#bk-resets').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;B.reset=o.dataset.v;$$('#bk-resets .opt').forEach(x=>x.classList.toggle('on',x===o));const oth=B.reset==='Other';$('#bk-other-w').classList.toggle('on',oth);if(oth)setTimeout(()=>$('#bk-other').focus(),50);buildDays();buildSlots();err('')});
+$('#bk-seat').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;B.seat=o.dataset.v;$$('#bk-seat .opt').forEach(x=>x.classList.toggle('on',x===o))});
+const gUpd=()=>{$('#g-out').textContent=B.guests;$('#g-hint').textContent=B.guests>=8?'guests · we\'ll call to plan':B.guests===1?'guest':'guests'};
+$('#g-min').onclick=()=>{B.guests=Math.max(1,B.guests-1);gUpd()};$('#g-plus').onclick=()=>{B.guests=Math.min(20,B.guests+1);gUpd()};
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dayOk=dow=>B.reset==='Sunday Reset'?dow===0:B.reset==='Business Reset'?dow>0&&dow<6:true;
+function buildDays(){const t=jhb();const [y,m,d]=t.date.split('-').map(Number);let h='';
+ if(B.day&&!dayOk(new Date(B.day+'T12:00:00Z').getUTCDay())){B.day=null;B.time=null}
+ for(let i=0;i<14;i++){const dt=new Date(Date.UTC(y,m-1,d+i));const iso=dt.toISOString().slice(0,10);h+=`<button type="button" class="day${B.day===iso?' on':''}" data-d="${iso}" ${dayOk(dt.getUTCDay())?'':'disabled style="opacity:.25;cursor:not-allowed"'}><small>${i===0?'Today':i===1?'Tmrw':DN[dt.getUTCDay()]}</small><b>${dt.getUTCDate()}</b><small>${MN[dt.getUTCMonth()]}</small></button>`}$('#bk-days').innerHTML=h;$('#day-month').textContent='Next two weeks'}
+$('#bk-days').addEventListener('click',e=>{const o=e.target.closest('.day');if(!o||o.disabled)return;B.day=o.dataset.d;B.time=null;$$('#bk-days .day').forEach(x=>x.classList.toggle('on',x===o));buildSlots();err('')});
+function buildSlots(){if(!B.day){$('#bk-slots').innerHTML='<p style="color:var(--mute);font-size:.9rem">Pick a day first.</p>';return}const t=jhb();const today=B.day===t.date;const nowM=t.h*60+t.m+30;
+ const groups=[['Morning',8,12],['Afternoon',12,17],['Evening',17,21]];
+ $('#bk-slots').innerHTML=groups.map(([g,a,b])=>{let s='';for(let m=a*60;m<b*60;m+=30){const lbl=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;s+=`<button type="button" class="slot${B.time===lbl?' on':''}" data-t="${lbl}" ${today&&m<nowM?'disabled':''}>${lbl}</button>`}return `<div class="slot-group">${g}</div><div class="slots">${s}</div>`}).join('')}
+$('#bk-slots').addEventListener('click',e=>{const o=e.target.closest('.slot');if(!o||o.disabled)return;B.time=o.dataset.t;$$('#bk-slots .slot').forEach(x=>x.classList.toggle('on',x===o));err('')});
+const TITLES=['Choose your Reset','Pick a time','Your details','You\'re almost in'];
+function err(t){$('#bk-err').textContent=t}
+function show(n){B.step=n;$$('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));$('#bk-stepn').textContent=`Step ${n} of 4`;$('#bk-h').textContent=TITLES[n-1];$('#bk-prog').style.width=n*25+'%';$('#bk-back').style.visibility=n===1?'hidden':'visible';$('#bk-next').style.display=n===4?'none':'';$('#bk-next').innerHTML=n===3?'Review booking <span class="arr">→</span>':'Continue <span class="arr">→</span>';err('');if(n===4)finish();$('.m-body').scrollTop=0}
+function valid(){if(B.step===1){if(!B.reset)return 'Pick a type of visit to continue.';if(B.reset==='Other'&&!$('#bk-other').value.trim()){$('#bk-other').focus();return 'Tell us what you have in mind.'}}
+ if(B.step===2){if(!B.day)return 'Choose a day.';if(!B.time)return 'Choose a time slot.'}
+ if(B.step===3){if(!$('#bk-name').value.trim()){$('#bk-name').focus();return 'Add your name so we know who to expect.'}if($('#bk-phone').value.replace(/\D/g,'').length<9){$('#bk-phone').focus();return 'Add a WhatsApp number so we can confirm.'}if(!$('#bk-18').checked)return 'Please confirm everyone is 18 or older.'}return ''}
+$('#bk-next').onclick=()=>{const v=valid();if(v)return err(v);show(B.step+1)};
+$('#bk-back').onclick=()=>show(Math.max(1,B.step-1));
+function nice(d){const dt=new Date(d+'T12:00:00Z');return `${DN[dt.getUTCDay()]} ${dt.getUTCDate()} ${MN[dt.getUTCMonth()]}`}
+let lastRef='';
+function finish(){const name=$('#bk-name').value.trim(),note=$('#bk-note').value.trim();const what=B.reset==='Other'?$('#bk-other').value.trim():B.reset;
+ lastRef='BB-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ $('#ticket').innerHTML=`<div class="tl"><div class="tk-k">Table request · Bean &amp; Bud Noordhang</div><div class="tk-h">${what.replace(/</g,'&lt;')}</div><div class="tk-g"><div><span class="tk-k">Date</span><b>${nice(B.day)}</b></div><div><span class="tk-k">Time</span><b>${B.time}</b></div><div><span class="tk-k">Guests</span><b>${B.guests}</b></div><div><span class="tk-k">Name</span><b>${name.replace(/</g,'&lt;')}</b></div><div><span class="tk-k">Seat</span><b>${B.seat}</b></div></div></div><div class="tr"><img class="wink" src="photos/bb-stay-curious-icon.png" alt=""><span class="ref">${lastRef}</span></div>`;
+ requestAnimationFrame(()=>{const tr=$('#ticket .tr');$('#ticket').style.setProperty('--tw',tr.offsetWidth+'px')});
+ const msg=`Hi Bean & Bud, I'd like to book a table.\n\nVisit: ${what}\nDate: ${nice(B.day)}\nTime: ${B.time}\nGuests: ${B.guests}\nSeating: ${B.seat}\nName: ${name}\nWhatsApp: ${$('#bk-phone').value.trim()}${note?`\nNote: ${note}`:''}\n\nRef: ${lastRef}. Everyone in the group is 18+.`;
+ $('#bk-msg').textContent=msg;$('#bk-wa').href=wa(msg);B.msg=msg;B.what=what;
+ localStorage.setItem('bbBooking',JSON.stringify({what,day:B.day,time:B.time}));myBook();}
+$('#bk-copy').onclick=()=>{navigator.clipboard?.writeText(B.msg);toast('Message copied')};
+$('#bk-ics').onclick=()=>{const [y,m,d]=B.day.split('-').map(Number);const [hh,mm]=B.time.split(':').map(Number);const s=new Date(Date.UTC(y,m-1,d,hh-2,mm)),e=new Date(s.getTime()+90*60000);const f=x=>x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bean & Bud//Booking//EN','BEGIN:VEVENT',`UID:${lastRef}@beanandbud.co.za`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(s)}`,`DTEND:${f(e)}`,`SUMMARY:${B.what} at Bean & Bud`,'LOCATION:88 Witkoppen Rd\\, Noordhang\\, 2188',`DESCRIPTION:Table for ${B.guests}. Ref ${lastRef}. Waiting for WhatsApp confirmation.`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='bean-and-bud-booking.ics';a.click();toast('Calendar file downloaded')};
+function openBooking(pre,note){B.reset=null;$$('#bk-resets .opt').forEach(x=>x.classList.remove('on'));$('#bk-other-w').classList.remove('on');
+ if(pre){const o=$(`#bk-resets .opt[data-v="${pre}"]`);if(o){o.click()}}
+ if(note&&!$('#bk-note').value)$('#bk-note').value='Interested in: '+note;
+ if(!B.day){buildDays();buildSlots()}if(!$('#bk-seat .opt.on'))$(`#bk-seat .opt[data-v="No preference"]`).classList.add('on');
+ gUpd();show(1);openOv('#bk-ov')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();e.stopPropagation();openBooking(b.dataset.book||null,b.dataset.note)});
+function myBook(){const s=JSON.parse(localStorage.getItem('bbBooking')||'null');const el=$('#mybook');if(!s||s.day<jhb().date){el.classList.remove('on');return}el.textContent=`Your table · ${nice(s.day)} ${s.time}`;el.classList.add('on')}
+$('#mybook').onclick=()=>openBooking();myBook();
+
+/* ===== LIGHTBOX ===== */
+(function(){const lb=$('#lb'),img=$('#lb-img');let i=0,z=1,x=0,y=0,drag=null,pts=new Map(),pinch0=0,z0=1,lastTap=0;
+ const apply=()=>{img.style.transform=`translate(${x}px,${y}px) scale(${z})`;$('#lb-pct').textContent=Math.round(z*100)+'%'};
+ const zoom=n=>{z=Math.max(1,Math.min(5,n));if(z===1){x=0;y=0}apply()};
+ const open=n=>{i=(n+SHELF.length)%SHELF.length;const s=SHELF[i];img.src='photos/'+s.f;img.alt=s.t;$('#lb-cap').innerHTML=`${s.t}<small>${s.k} · ${i+1} / ${SHELF.length}</small>`;z=1;x=y=0;apply();lb.classList.add('on');lock(true)};
+ const close=()=>{lb.classList.remove('on');lock(false)};
+ $('#shelf-grid').addEventListener('click',e=>{const f=e.target.closest('.spec');f&&open(+f.dataset.i)});
+ $('#lb-x').onclick=close;$('#lb-p').onclick=()=>open(i-1);$('#lb-n').onclick=()=>open(i+1);$('#lb-in').onclick=()=>zoom(z+.5);$('#lb-out').onclick=()=>zoom(z-.5);$('#lb-pct').onclick=()=>zoom(1);
+ $('#lb-stage').addEventListener('wheel',e=>{e.preventDefault();zoom(z*(e.deltaY<0?1.15:.87))},{passive:false});
+ img.addEventListener('pointerdown',e=>{img.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);img.classList.add('drag');
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=z}else{drag={sx:e.clientX,sy:e.clientY,x,y};const now=Date.now();if(now-lastTap<300)zoom(z>1?1:2.5);lastTap=now}});
+ img.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);if(pts.size===2){const [a,b]=[...pts.values()];zoom(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch0)}else if(drag&&z>1){x=drag.x+e.clientX-drag.sx;y=drag.y+e.clientY-drag.sy;apply()}});
+ const up=e=>{if(drag&&z===1&&pts.size===1){const dx=e.clientX-drag.sx;if(Math.abs(dx)>60)open(i+(dx<0?1:-1))}pts.delete(e.pointerId);if(!pts.size){drag=null;img.classList.remove('drag')}};
+ img.addEventListener('pointerup',up);img.addEventListener('pointercancel',up);
+ $('#lb-stage').addEventListener('click',e=>{if(e.target.id==='lb-stage')close()});
+ document.addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')close();if(e.key==='ArrowRight')open(i+1);if(e.key==='ArrowLeft')open(i-1);if(e.key==='+'||e.key==='=')zoom(z+.5);if(e.key==='-')zoom(z-.5);if(e.key==='0')zoom(1);return}
+  if(e.key==='Escape'){$$('.ov.on').forEach(o=>closeOv('#'+o.id));sd.classList.remove('open')}});})();
+</script>
+
+<!-- ===== HERO 3D: bean ⇄ bud particle morph ===== -->
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const cv=document.getElementById('gl');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,1,.1,50);cam.position.set(0,0,5.2);
+const N=innerWidth<700?6000:10000;
+const bean=new Float32Array(N*3),bud=new Float32Array(N*3),rnd=new Float32Array(N);
+const g=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+// coffee bean: ellipsoid with S-shaped crease on the flat face
+for(let i=0;i<N;i++){let x=g(),y=g(),z=g();const l=Math.hypot(x,y,z);x/=l;y/=l;z/=l;
+  x*=.78;y*=1.12;z*=.52;
+  if(z>0){z*=.55;const d=Math.abs(x-.09*Math.sin(y*2.6));if(d<.1){z-=(.1-d)*2.4}}
+  if(i<N*.14){const yy=(Math.random()*2-1)*.98;y=yy;x=.09*Math.sin(yy*2.6)+(Math.random()-.5)*.03;z=.29*Math.sqrt(Math.max(0,1-yy*yy))-.06;}
+  const s=Math.random()<.85?1:1+Math.random()*.04;
+  bean[i*3]=x*s*.82;bean[i*3+1]=y*s*.82;bean[i*3+2]=z*s*.82;rnd[i]=Math.random();}
+// cannabis leaf: 7 serrated leaflets + stem
+const ang=[-104,-68,-34,0,34,68,104].map(a=>a*Math.PI/180),len=[.62,1.0,1.32,1.55,1.32,1.0,.62];const tot=len.reduce((a,b)=>a+b);
+for(let i=0;i<N;i++){let x,y,z;
+  if(Math.random()<.05){const t=Math.random();x=.02*g();y=-.55-t*.6;z=.02*g();}
+  else{let r=Math.random()*tot,k=0;while(r>len[k]){r-=len[k];k++}
+    const L=len[k],t=Math.pow(Math.random(),.85);const hw=L*.11*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.05)),.85)*(1+.25*Math.abs(Math.sin(t*46)));
+    const edge=Math.random()<.6;const s=edge?(Math.random()<.5?-1:1)*hw*(.92+Math.random()*.08):(Math.random()*2-1)*hw;
+    const lx=s,ly=t*L;const a=ang[k];x=lx*Math.cos(a)+ly*Math.sin(a);y=-lx*Math.sin(a)+ly*Math.cos(a)-.55;z=.25*(s*s)/(hw+.01)*.4-.08*ly*ly+.02*g()*.5;}
+  bud[i*3]=x*.78;bud[i*3+1]=(y+.05)*.78;bud[i*3+2]=z;}
+const geo=new THREE.BufferGeometry();
+geo.setAttribute('position',new THREE.BufferAttribute(bean,3));geo.setAttribute('aBud',new THREE.BufferAttribute(bud,3));geo.setAttribute('aR',new THREE.BufferAttribute(rnd,1));
+const U={uMix:{value:0},uTime:{value:0},uPR:{value:R.getPixelRatio()},uTint:{value:0}};
+const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ vertexShader:`attribute vec3 aBud;attribute float aR;uniform float uMix,uTime,uPR;varying float vR;varying float vM;
+  void main(){float m=smoothstep(aR*.4,aR*.4+.6,uMix);vM=m;vR=aR;
+   vec3 p=mix(position,aBud,m);float burst=sin(m*3.14159);p+=normalize(p+.001)*burst*.35*aR;
+   p+=.012*vec3(sin(uTime*1.3+aR*40.),cos(uTime*1.1+aR*30.),sin(uTime*.9+aR*20.));
+   vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=(1.6+aR*2.4)*uPR*(3.2/-mv.z);}`,
+ fragmentShader:`varying float vR;varying float vM;uniform float uTint;
+  void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=smoothstep(.5,0.,d);
+   vec3 bean=mix(vec3(.83,.55,.32),vec3(.95,.85,.7),vR*vR);vec3 bud=mix(vec3(.55,.72,.33),vec3(.85,.92,.6),vR*vR);
+   vec3 col=mix(bean,bud,vM);gl_FragColor=vec4(col,a*.7);}`});
+const pts=new THREE.Points(geo,mat);const grp=new THREE.Group();grp.add(pts);scene.add(grp);
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ grp.position.x=w>900?1.45:0;grp.position.y=w>900?.2:1.15;grp.scale.setScalar(w>900?1.12:.6);}
+size();addEventListener('resize',size);
+let target=0,auto=true,mx=0,my=0,last=0;
+const subs=['<b>The bean.</b> Speciality coffee for when you want to get going.','<b>The bud.</b> CBD wellness for when you want to reset.'];
+const pills=[...document.querySelectorAll('[data-morph]')];
+function setT(v,user){target=v;if(user)auto=false;pills.forEach(p=>p.classList.toggle('on',+p.dataset.morph===Math.round(v)));
+ document.getElementById('hero-sub').innerHTML=subs[Math.round(v)];if(scrollY<innerHeight*.6)document.documentElement.style.setProperty('--acc',v>.5?'#a9c46c':'#d4935a');}
+addEventListener('scroll',()=>{const top=scrollY<innerHeight*.6;if(top!==window.__top){window.__top=top;if(top)document.documentElement.style.setProperty('--acc',target>.5?'#a9c46c':'#d4935a');else window.__dialApply&&window.__dialApply()}},{passive:true});
+pills.forEach(p=>p.onclick=()=>setT(+p.dataset.morph,true));
+setInterval(()=>{if(auto&&scrollY<innerHeight*.6)setT(target>.5?0:1)},4200);
+window.__heroMix=v=>{};
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(cv);
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!vis)return;const t=clock.getElapsedTime();U.uTime.value=t;
+ U.uMix.value+=(target-U.uMix.value)*.035;
+ grp.rotation.y=Math.sin(t*.35)*.5+mx*.6+(U.uMix.value*.0);grp.rotation.x=-.25+my*.3+Math.sin(t*.5)*.05;grp.rotation.z=(1-U.uMix.value)*.45;
+ R.render(scene,cam);})();
+</script>
+</body>
+</html>
