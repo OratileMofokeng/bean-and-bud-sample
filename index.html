@@ -67,7 +67,7 @@ nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;w
 nav.top.hide{transform:translate(-50%,-130%)}
 nav.top .logo img{height:26px}
 nav.top ul{display:flex;gap:1.8rem;list-style:none;font-size:.9rem;color:var(--cream2)}
-nav.top ul a{position:relative}
+nav.top ul a{position:relative;white-space:nowrap}
 nav.top ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
 nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav-r{display:flex;align-items:center;gap:.6rem}
@@ -75,7 +75,8 @@ nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--bud);box-shadow:0 0 0 0 var(--bud);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(169,196,108,.6)}70%{box-shadow:0 0 0 9px rgba(169,196,108,0)}100%{box-shadow:0 0 0 0 rgba(169,196,108,0)}}
 .mybook{display:none;font-size:.75rem;padding:.45rem .8rem;border-radius:999px;background:rgba(169,196,108,.14);color:var(--bud);border:1px solid rgba(169,196,108,.3)}
-.mybook.on{display:inline-flex}
+.mybook.on{display:inline-flex;white-space:nowrap}
+@media (max-width:560px){.mybook .mb-l{display:none}.mybook{padding:.4rem .65rem;font-size:.7rem}}
 nav .btn{padding:.7em 1.2em;font-size:.88rem}
 
 /* ===== HERO ===== */
@@ -87,7 +88,7 @@ nav .btn{padding:.7em 1.2em;font-size:.88rem}
 @keyframes hintHand{0%,100%{transform:translateX(-3px) rotate(-8deg)}50%{transform:translateX(3px) rotate(8deg)}}
 @keyframes hintBob{0%,100%{opacity:.95}50%{opacity:.7}}
 .hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 50% at 70% 50%,color-mix(in oklab,var(--acc) 22%,transparent),transparent 70%);transition:background 1s}
-.hero-c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh;pointer-events:none}
+.hero-c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:max(9vh,92px);pointer-events:none}
 .hero-c .wrap{pointer-events:none;user-select:none;-webkit-user-select:none}
 .hero-c a,.hero-c button{pointer-events:auto}
 .kicker{color:var(--cream2);display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:1.6rem}
@@ -385,6 +386,10 @@ textarea{min-height:90px;resize:vertical}
 .js-anim .rv{opacity:0;transform:translateY(40px)}
 .js-anim .rv.in{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
 
+@media (max-width:1180px){
+  .status{display:none}
+  nav.top ul{gap:1.2rem}
+}
 @media (max-width:980px){
   nav.top ul,.status{display:none}
   .mood,.dt,.fr,.visit{grid-template-columns:1fr}
@@ -398,7 +403,8 @@ textarea{min-height:90px;resize:vertical}
   .rs-card{scroll-snap-align:start}
   .shelf-grid{grid-template-columns:repeat(2,1fr)}
   .shelf-grid .spec,.sg-a,.sg-b,.sg-c{grid-column:span 1!important;grid-row:auto!important;aspect-ratio:1!important}
-  .shelf-grid .sg-b{grid-column:span 2!important;aspect-ratio:2/1!important}
+  .shelf-grid .sg-a,.shelf-grid .sg-b{grid-column:span 2!important;aspect-ratio:2/1!important}
+  .spec .cap{flex-direction:column-reverse;align-items:flex-start;gap:.15rem;left:8px;right:8px;bottom:8px;padding:.45rem .65rem;font-size:.76rem;line-height:1.25;transform:none}
   .f-grid{grid-template-columns:1fr 1fr}
   .scrollcue{display:none}
   .sd-btn .tx{display:none}
@@ -407,7 +413,9 @@ textarea{min-height:90px;resize:vertical}
 @media (max-width:560px){
   .row2{grid-template-columns:1fr}
   .ticket .tk-g{grid-template-columns:repeat(2,auto)}
-  .hero-row{flex-direction:column;align-items:flex-start}
+  .hero-row{flex-direction:column;align-items:flex-start;margin-top:1.4rem}
+  #hero{min-height:760px}
+  .kicker{font-size:.6rem;gap:.45rem;flex-wrap:nowrap;margin-bottom:1.1rem;white-space:nowrap}
   .f-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
@@ -722,7 +730,7 @@ textarea{min-height:90px;resize:vertical}
         <div class="msg-prev-h"><span>WhatsApp message to Bean &amp; Bud</span><button class="mono" id="bk-copy" style="color:var(--acc)">Copy</button></div>
         <div class="msg-prev" id="bk-msg"></div>
         <div class="done-actions">
-          <a class="btn btn-wa" id="bk-wa" target="_blank" rel="noopener">Send on WhatsApp <span class="arr">→</span></a>
+          <a class="btn btn-wa" id="bk-wa" target="_blank" rel="noopener" style="display:none">Send on WhatsApp <span class="arr">→</span></a>
           <button class="btn btn-ghost" id="bk-ics">Add to calendar</button>
         </div>
         <p class="note-fine">Your request goes to the team on WhatsApp and they'll confirm your table. No payment needed to book.</p>
@@ -730,7 +738,7 @@ textarea{min-height:90px;resize:vertical}
     </div>
     <div class="m-foot">
       <span class="err" id="bk-err"></span>
-      <div class="btns"><button class="btn btn-ghost" id="bk-back">Back</button><button class="btn btn-acc" id="bk-next">Continue <span class="arr">→</span></button></div>
+      <div class="btns"><button class="btn btn-ghost" id="bk-back">Back</button><a class="btn btn-wa" id="bk-wa2" target="_blank" rel="noopener" style="display:none">Send on WhatsApp <span class="arr">→</span></a><button class="btn btn-acc" id="bk-next">Continue <span class="arr">→</span></button></div>
     </div>
   </div>
 </div>
@@ -906,7 +914,7 @@ function buildSlots(){if(!B.day){$('#bk-slots').innerHTML='<p style="color:var(-
 $('#bk-slots').addEventListener('click',e=>{const o=e.target.closest('.slot');if(!o||o.disabled)return;B.time=o.dataset.t;$$('#bk-slots .slot').forEach(x=>x.classList.toggle('on',x===o));err('')});
 const TITLES=['Choose your Reset','Pick a time','Your details','You\'re almost in'];
 function err(t){$('#bk-err').textContent=t}
-function show(n){B.step=n;$$('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));$('#bk-stepn').textContent=`Step ${n} of 4`;$('#bk-h').textContent=TITLES[n-1];$('#bk-prog').style.width=n*25+'%';$('#bk-back').style.visibility=n===1?'hidden':'visible';$('#bk-next').style.display=n===4?'none':'';$('#bk-next').innerHTML=n===3?'Review booking <span class="arr">→</span>':'Continue <span class="arr">→</span>';err('');if(n===4)finish();$('.m-body').scrollTop=0}
+function show(n){B.step=n;$$('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));$('#bk-stepn').textContent=`Step ${n} of 4`;$('#bk-h').textContent=TITLES[n-1];$('#bk-prog').style.width=n*25+'%';$('#bk-back').style.visibility=n===1?'hidden':'visible';$('#bk-next').style.display=n===4?'none':'';$('#bk-next').innerHTML=n===3?'Review booking <span class="arr">→</span>':'Continue <span class="arr">→</span>';err('');$('#bk-wa2').style.display=n===4?'':'none';if(n===4){finish();$('#bk-wa2').href=$('#bk-wa').href}$('.m-body').scrollTop=0}
 function valid(){if(B.step===1){if(!B.reset)return 'Pick a type of visit to continue.';if(B.reset==='Other'&&!$('#bk-other').value.trim()){$('#bk-other').focus();return 'Tell us what you have in mind.'}}
  if(B.step===2){if(!B.day)return 'Choose a day.';if(!B.time)return 'Choose a time slot.'}
  if(B.step===3){if(!$('#bk-name').value.trim()){$('#bk-name').focus();return 'Add your name so we know who to expect.'}if($('#bk-phone').value.replace(/\D/g,'').length<9){$('#bk-phone').focus();return 'Add a WhatsApp number so we can confirm.'}if(!$('#bk-18').checked)return 'Please confirm everyone is 18 or older.'}return ''}
@@ -931,7 +939,7 @@ function openBooking(pre,note){B.reset=null;$$('#bk-resets .opt').forEach(x=>x.c
  if(!B.day){buildDays();buildSlots()}if(!$('#bk-seat .opt.on'))$(`#bk-seat .opt[data-v="No preference"]`).classList.add('on');
  gUpd();show(1);openOv('#bk-ov')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();e.stopPropagation();openBooking(b.dataset.book||null,b.dataset.note)});
-function myBook(){const s=JSON.parse(localStorage.getItem('bbBooking')||'null');const el=$('#mybook');if(!s||s.day<jhb().date){el.classList.remove('on');return}el.textContent=`Your table · ${nice(s.day)} ${s.time}`;el.classList.add('on')}
+function myBook(){const s=JSON.parse(localStorage.getItem('bbBooking')||'null');const el=$('#mybook');if(!s||s.day<jhb().date){el.classList.remove('on');return}el.innerHTML=`<span class="mb-l">Your table · </span>${nice(s.day).replace(/^\w+ /,"")} ${s.time}`;el.classList.add('on')}
 $('#mybook').onclick=()=>openBooking();myBook();
 
 /* ===== LIGHTBOX ===== */
@@ -994,9 +1002,15 @@ const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false
    vec3 bean=mix(vec3(.83,.55,.32),vec3(.95,.85,.7),vR*vR);vec3 bud=mix(vec3(.55,.72,.33),vec3(.85,.92,.6),vR*vR);
    vec3 col=mix(bean,bud,vM);gl_FragColor=vec4(col,a*.7);}`});
 const pts=new THREE.Points(geo,mat);const grp=new THREE.Group();grp.add(pts);scene.add(grp);
-function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
- grp.position.x=w>900?1.45:0;grp.position.y=w>900?.2:1.15;grp.scale.setScalar(w>900?1.12:.6);}
-size();addEventListener('resize',size);
+const MOB=()=>innerWidth<=900;let DS=1.12;
+function size(){
+ // phones: fit the canvas into the free band between the nav and the headline, so nothing overlaps
+ if(MOB()){const nb=document.getElementById('nav').getBoundingClientRect().bottom+8,hero=document.getElementById('hero').getBoundingClientRect(),kt=document.querySelector('.hero-c .wrap').getBoundingClientRect().top-hero.top;
+  cv.style.top=nb+'px';cv.style.height=Math.max(150,kt-nb-42)+'px';cv.style.bottom='auto'}
+ else{cv.style.top='';cv.style.height='';cv.style.bottom=''}
+ const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const k=Math.min(1,(w/h)/1.7);DS=MOB()?1.25:1.12*Math.max(.8,k);grp.position.x=MOB()?0:1.45*k;grp.position.y=MOB()?0:.2;grp.scale.setScalar(DS);}
+size();addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);
 let target=0,auto=true,mx=0,my=0,last=0;
 const subs=['<b>The bean.</b> Speciality coffee for when you want to get going.','<b>The bud.</b> CBD wellness for when you want to reset.'];
 const pills=[...document.querySelectorAll('[data-morph]')];
@@ -1007,7 +1021,7 @@ pills.forEach(p=>p.onclick=()=>setT(+p.dataset.morph,true));
 setInterval(()=>{if(auto&&scrollY<innerHeight*.6)setT(target>.5?0:1)},4200);
 window.__heroMix=v=>{};
 /* ---- drag to spin, tap to morph ---- */
-const hint=document.getElementById('drag-hint');
+const hint=document.getElementById('drag-hint'),pillsEl=document.querySelector('[data-morph]').parentElement,heroEl=document.getElementById('hero');
 let spinY=0,spinX=0,vY=0,vX=0,drag=null,hover=false,touched=false,sx=0,sy=0,rad=0,sway=1,squash=1;
 const ndc=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)]};
 const near=e=>{const r=cv.getBoundingClientRect();return Math.hypot(e.clientX-r.left-sx,e.clientY-r.top-sy)<rad};
@@ -1032,10 +1046,10 @@ const clock=new THREE.Clock();const pv=new THREE.Vector3();
  U.uKick.value*=.93;
  squash+=((drag?1.06:1)-squash)*.12;
  grp.rotation.y=Math.sin(t*.35)*.5*sway+mx*.6*sway+spinY;grp.rotation.x=-.25+my*.3*sway+Math.sin(t*.5)*.05+spinX;grp.rotation.z=(1-U.uMix.value)*.45;
- const base=cv.clientWidth>900?1.12:.6;grp.scale.setScalar(base*squash);
+ const base=DS;grp.scale.setScalar(base*squash);
  // where the object sits on screen, for hit-testing and the hint
  const w=cv.clientWidth,h=cv.clientHeight;U.uAspect.value=w/h;pv.copy(grp.position).project(cam);sx=(pv.x+1)/2*w;sy=(1-pv.y)/2*h;rad=base*h*.36;
- if(!touched){hint.style.transform=`translate(${sx}px,${sy+rad*.95}px) translate(-50%,0)`}
+ if(!touched){let hy=cv.offsetTop+sy+Math.min(rad*.95,h/2+6);if(!MOB()){const pr=pillsEl.getBoundingClientRect(),hr=heroEl.getBoundingClientRect();hy=Math.min(hy,pr.top-hr.top-52)}hint.style.transform=`translate(${sx}px,${hy}px) translate(-50%,0)`}
  R.render(scene,cam);})();
 </script>
 </body>
