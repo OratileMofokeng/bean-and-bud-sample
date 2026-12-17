@@ -121,7 +121,7 @@ addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.c
 const beanRim = C('#ff9a4a'), budRim = C('#cfe86a'), c1 = [240, 168, 104], c2 = [185, 214, 118];
 let hx = innerWidth * .7, hyy = innerHeight / 2, o = 0, lastO = -1, lastA = '', shown = true, wild = 0, ly = scrollY; const clock = new THREE.Timer();
 function frame() {
-  requestAnimationFrame(frame); if (document.hidden) return; clock.update(); const t = clock.getElapsed(), dt = Math.min(.05, clock.getDelta());
+  requestAnimationFrame(frame); if (document.hidden) return; clock.update(); const t = clock.getElapsed(), dt = Math.min(.12, clock.getDelta());
   size(); const p = where();
   o += (p.o - o) * (1 - Math.exp(-dt * (p.k === 'mood' ? 9 : 3.4))); if (Math.abs(p.o - o) < .0008) o = p.o;
   if (o !== lastO) { // the whole page changes colour with it

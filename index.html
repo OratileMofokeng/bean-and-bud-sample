@@ -109,7 +109,8 @@ h1 em{font-style:normal;color:var(--acc)}
 
 /* mood */
 .mood{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:center}
-.ring{position:relative;width:min(100%,600px,78svh);aspect-ratio:1;margin-inline:auto}
+.ring{position:relative;width:min(100%,600px,78svh);aspect-ratio:1;margin-inline:auto;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#ring *{-webkit-tap-highlight-color:transparent}
 #dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #dial:focus,#dial:focus-visible{outline:none}#dial:focus-visible #knob circle:nth-child(2){stroke:var(--acc);stroke-width:5;paint-order:stroke}
 #dial .hit{pointer-events:stroke;cursor:grab;touch-action:none}#dial #knob{pointer-events:all;cursor:grab;touch-action:none}
@@ -137,7 +138,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .time output{font-family:var(--disp);font-size:clamp(2.4rem,5vw,3.8rem);line-height:1;font-variant-numeric:tabular-nums;min-width:2.9em}
 .track{position:relative;padding-bottom:1.5rem}
 .track .bar{position:absolute;left:0;right:0;top:15px;height:14px;border-radius:9px;background:linear-gradient(90deg,#1b1d2e,#1b1d2e 20%,#d98558 26%,#f2d3a0 36%,#f6e3bf 50%,#f2cb94 66%,#d9744d 75%,#38264a 81%,#1b1d2e 88%)}
-input[type=range]{position:relative;width:100%;height:44px;appearance:none;-webkit-appearance:none;background:none;cursor:grab;display:block}
+input[type=range]{position:relative;width:100%;height:44px;touch-action:pan-y;appearance:none;-webkit-appearance:none;background:none;cursor:grab;display:block}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--cream);border:8px solid var(--ink);box-shadow:0 0 0 2px var(--cream)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cream);border:8px solid var(--ink);box-shadow:0 0 0 2px var(--cream)}
 .track small{position:absolute;bottom:0;font-size:.8rem;color:var(--cream2);transform:translateX(-50%)}.track small:first-of-type{transform:none}.track small:last-of-type{transform:translateX(-100%)}
@@ -453,10 +454,10 @@ input[type=text]:focus-visible,input[type=tel]:focus-visible,textarea:focus-visi
     <div class="ring" id="ring">
       <div class="grab obj-mood" data-obj="mood"></div>
       <svg id="dial" viewBox="0 0 400 400" role="slider" tabindex="0" aria-label="How are you feeling, from energy to balance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-        <path class="hit" d="M76.3 323.7A175 175 0 1 1 323.7 323.7" fill="none" stroke="transparent" stroke-width="50"/>
+        <path class="hit" d="M76.3 323.7A175 175 0 1 1 323.7 323.7" fill="none" stroke="transparent" stroke-width="64"/>
         <path d="M76.3 323.7A175 175 0 1 1 323.7 323.7" fill="none" stroke="rgba(248,236,220,.2)" stroke-width="10" stroke-linecap="round"/>
         <path id="arc" d="M76.3 323.7A175 175 0 1 1 323.7 323.7" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="50 200"/>
-        <g id="knob"><circle r="26" fill="transparent"/><circle r="18" fill="#f8ecdc"/><circle r="7" fill="var(--acc)"/></g>
+        <g id="knob"><circle r="34" fill="transparent"/><circle r="18" fill="#f8ecdc"/><circle r="7" fill="var(--acc)"/></g>
       </svg>
       <div class="ring-ends" aria-hidden="true"><span style="width:26%">Bean</span><span style="width:26%">Bud</span></div>
     </div>
@@ -720,9 +721,22 @@ setInterval(()=>{if(BB.auto&&window.__entered&&scrollY<innerHeight*.5&&!document
  {t:'Reset',r:'Sunday Reset',d:'Slow down, explore the wellness corner, let the week go. Balance, served easy.'}];
  function set(n){v=clamp(Math.round(n),0,100);const a=A0+SW*v/100;$('#knob').setAttribute('transform',`translate(${200+Math.cos(a)*175} ${200+Math.sin(a)*175})`);$('#arc').setAttribute('stroke-dasharray',`${v} 200`);svg.setAttribute('aria-valuenow',v);BB.mood=v/100;
   const nz=Math.min(3,v/25|0);if(nz!==z){z=nz;const o=Z[z];svg.setAttribute('aria-valuetext',`${o.t}, ${o.r}`);$('#mo-t').textContent=o.r;$('#mo-d').textContent=o.d;$('#mo-when').textContent=RESETS.find(r=>r.k===o.r).when;$('#mo-book').dataset.book=o.r;$$('#stops button').forEach((b,i)=>b.setAttribute('aria-pressed',i===z))}}
- const at=e=>{const r=svg.getBoundingClientRect();let a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)-A0;while(a<0)a+=Math.PI*2;if(a>SW)a=a-SW<Math.PI*.25?SW:0;const n=a/SW*100;if(drag&&Math.abs(n-v)>60)return;drag=true;set(n)};
- svg.addEventListener('pointerdown',e=>{drag=false;svg.setPointerCapture(e.pointerId);at(e);drag=true});
- svg.addEventListener('pointermove',e=>drag&&at(e));['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>drag=false));
+ /* follows the finger by how far it has turned, so it can never jump across the gap at the bottom */
+ let turn=0,prev=0,tid=null;
+ const where=e=>{const r=svg.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return {a:Math.atan2(y,x),far:Math.hypot(x,y)>r.width*.12}};
+ const free=()=>lenis&&!document.body.classList.contains('locked');
+ const start=e=>{const w=where(e);let a=w.a-A0;while(a<0)a+=Math.PI*2;if(a>SW)a=a-SW<Math.PI*.25?SW:0;turn=a;prev=w.a;drag=true;free()&&lenis.stop();set(a/SW*100)};
+ const move=e=>{if(!drag)return;const w=where(e);if(!w.far)return;let d=w.a-prev;d-=Math.round(d/(Math.PI*2))*Math.PI*2;prev=w.a;turn+=d;set(turn/SW*100)};
+ const end=()=>{if(!drag)return;drag=false;tid=null;free()&&lenis.start()};
+ /* touch: a finger that lands on the ring owns the dial until it lifts, and the page stays still (iPhones ignore touch-action inside an svg) */
+ const finger=l=>[...l].find(t=>t.identifier===tid);
+ svg.addEventListener('touchstart',e=>{if(!e.target.closest('.hit,#knob'))return;e.preventDefault();if(tid!==null)return;const t=e.changedTouches[0];tid=t.identifier;start(t)},{passive:false});
+ svg.addEventListener('touchmove',e=>{if(tid===null)return;if(e.cancelable)e.preventDefault();const t=finger(e.touches);t&&move(t)},{passive:false});
+ ['touchend','touchcancel'].forEach(n=>svg.addEventListener(n,e=>finger(e.changedTouches)&&end()));
+ /* mouse and pen */
+ svg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button>0)return;try{svg.setPointerCapture(e.pointerId)}catch(_){}start(e)});
+ svg.addEventListener('pointermove',e=>e.pointerType!=='touch'&&move(e));['pointerup','pointercancel','lostpointercapture'].forEach(n=>svg.addEventListener(n,e=>e.pointerType!=='touch'&&end()));
+ addEventListener('blur',end);
  svg.addEventListener('keydown',e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,Home:-100,End:100}[e.key];if(d){set(v+d);e.preventDefault()}});
  let tw=0;$$('#stops button').forEach(b=>b.onclick=()=>{const to=+b.dataset.v,from=v,t0=performance.now(),id=++tw;if(CALM)return set(to);const f=t=>{if(id!==tw||drag)return;const k=clamp((t-t0)/700);set(from+(to-from)*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)});
  set(50)})();
