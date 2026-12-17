@@ -336,7 +336,7 @@ textarea{min-height:90px;resize:vertical}
 .ticket .tk-g{display:grid;grid-template-columns:repeat(3,auto);gap:.8rem 1.6rem;justify-content:start}
 .ticket .tk-g b{display:block;font-size:.95rem}
 .ticket .ref{font-family:var(--mono);font-weight:500;font-size:.9rem;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.2em}
-.ticket .wink{width:46px;filter:invert(1)}
+.ticket .wink{width:62px}
 .msg-prev{margin-top:1.2rem;padding:1rem 1.1rem;border-radius:14px;background:#0b1410;border:1px solid rgba(37,211,102,.25);font-size:.85rem;white-space:pre-wrap;color:#d5e9dc;max-height:170px;overflow:auto}
 .msg-prev-h{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;font-size:.8rem;color:var(--mute)}
 .done-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
@@ -417,6 +417,48 @@ textarea{min-height:90px;resize:vertical}
   #hero{min-height:760px}
   .kicker{font-size:.6rem;gap:.45rem;flex-wrap:nowrap;margin-bottom:1.1rem;white-space:nowrap}
   .f-grid{grid-template-columns:1fr}
+}
+/* touch and small-screen hardening */
+a,button,.opt,.panel,.spec{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rs-track .rs-card{height:auto;min-height:min(62vh,520px)}
+.rs-card .rs-top{margin-bottom:1.4rem;gap:1rem}.rs-top .mono{text-align:right}
+@media (min-width:981px){html{scrollbar-gutter:stable}}
+@media (min-width:981px) and (max-height:860px){
+  #resets{padding:88px 0 20px}
+  #resets .sec-h{font-size:clamp(2.2rem,4vw,3.2rem)}
+  #resets .label{margin-bottom:.5rem}
+  #resets .rs-track{margin-top:1.4rem}
+  .rs-track .rs-card{min-height:min(56vh,440px);padding:1.4rem 1.6rem}
+  .rs-card .rs-top{margin-bottom:.8rem}
+  .rs-ico{width:50px;height:50px;border-radius:14px}
+  .rs-card h3{font-size:2.2rem}
+  .rs-card p{margin:.6rem 0 .9rem;font-size:.9rem}
+  .rs-meta{margin-bottom:.9rem}
+}
+@media (max-width:980px){
+  .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(27,22,17,.94)}
+  nav.top.glass,.sd-btn.glass{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(27,22,17,.78)}
+  .fr.glass{background:linear-gradient(135deg,rgba(212,147,90,.18),rgba(169,196,108,.12)),#1b1611}
+  .grain{animation:none;inset:0}
+}
+@media (max-width:560px){
+  .ov{padding:10px}
+  .modal{max-height:calc(100svh - 20px)}
+  .m-head{padding:1.2rem 1.2rem .9rem}.prog{margin:0 1.2rem}.m-body{padding:1.2rem}
+  .m-foot{flex-direction:column;align-items:stretch;gap:.6rem;padding:.9rem 1.2rem 1rem}
+  .m-foot .err{flex:none}.m-foot .err:empty{display:none}
+  .m-foot .btns{width:100%}
+  .m-foot .btns .btn{justify-content:center;padding-inline:1.1em}
+  .m-foot #bk-next,.m-foot #bk-wa2{flex:1}
+}
+#gate{overflow:auto}
+@media (max-height:560px){
+  .kicker{font-size:.6rem;gap:.45rem}
+  .gate-in{padding:1rem}.gate-in img{width:84px;margin-bottom:.8rem}.gate-in h2{font-size:1.7rem}.gate-in p{margin:.6rem auto 1rem;font-size:.9rem}.gate-fine{margin-top:.8rem}
+}
+@media (hover:none){
+  .btn:hover,.btn-acc:hover,.v-item:hover,.opt:hover,.spec:hover img{transform:none}
+  .glass:hover::before{opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -631,7 +673,7 @@ textarea{min-height:90px;resize:vertical}
           <text x="40" y="196" fill="rgba(239,230,214,.4)" font-family="JetBrains Mono" font-size="11" letter-spacing="3">WITKOPPEN RD</text>
         </svg>
         <div class="v-pin"><div class="pl">Bean &amp; Bud · 88 Witkoppen Rd</div><i></i></div>
-        <span class="btn btn-ghost open-map">Open in Google Maps ↗</span>
+        <span class="btn btn-ghost open-map">Open in Google Maps ↗︎</span>
       </a>
       <div class="v-list">
         <a class="v-item glass" id="addr" target="_blank" rel="noopener"><div class="vi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><small>Address</small><span>88 Witkoppen Rd, Noordhang, 2188</span></div></a>
@@ -675,7 +717,7 @@ textarea{min-height:90px;resize:vertical}
       </ul></div>
     </div>
     <div class="wordmark" aria-hidden="true">Stay curious ;)</div>
-    <div class="f-bot"><span>© 2026 Bean &amp; Bud. 18+ only. Enjoy responsibly.</span><span>Sample concept by ISO Ltd</span></div>
+    <div class="f-bot"><span>© 2026 Bean &amp; Bud. 18+ only. Enjoy responsibly.</span><span>Sample concept by ISO Agency</span></div>
   </div>
 </footer>
 
@@ -686,7 +728,7 @@ textarea{min-height:90px;resize:vertical}
     <button class="sd-it glass" data-phone><span class="ii" style="background:var(--cream)"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a08" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span>Call<small>067 980 8986</small></span></button>
     <a class="sd-it glass" id="sd-mail" target="_blank" rel="noopener"><span class="ii" style="background:var(--crema)"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a08" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Email<small>howzit@beanandbud.co.za</small></span></a>
   </div>
-  <button class="sd-btn glass" id="sd-btn" aria-expanded="false"><span class="tx">Contact us</span><span class="pl">+</span></button>
+  <button class="sd-btn glass" id="sd-btn" aria-label="Contact us" aria-expanded="false"><span class="tx">Contact us</span><span class="pl">+</span></button>
 </div>
 
 <!-- BOOKING MODAL -->
@@ -748,8 +790,8 @@ textarea{min-height:90px;resize:vertical}
   <div class="sheet glass" role="dialog" aria-modal="true">
     <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h3>Call Bean &amp; Bud</h3><p>067 980 8986</p></div><button class="x" data-close aria-label="Close">×</button></div>
     <div class="sh-b">
-      <a href="tel:+27679808986">Call now <span>↗</span></a>
-      <button id="ph-copy">Copy number <span>⧉</span></button>
+      <a href="tel:+27679808986">Call now <span>↗︎</span></a>
+      <button id="ph-copy">Copy number <span>⧉︎</span></button>
       <a id="ph-wa" target="_blank" rel="noopener">WhatsApp instead <span>→</span></a>
     </div>
   </div>
@@ -774,7 +816,8 @@ textarea{min-height:90px;resize:vertical}
 /* ===== DATA ===== */
 const PHONE='27679808986', EMAIL='howzit@beanandbud.co.za', ADDR='Bean & Bud, 88 Witkoppen Rd, Noordhang 2188';
 const MAPS='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ADDR);
-const gmail=(su,body='')=>`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+const TOUCH=matchMedia('(hover:none) and (pointer:coarse)').matches;
+const gmail=(su,body='')=>TOUCH?`mailto:${EMAIL}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`:`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 const RESETS=[
  {k:'Morning Reset',w:'Morning',c:'#d4935a',d:'A proper coffee, something fresh, and a table where the day starts on your terms.',when:'Best 08:00 – 11:00',tags:['Coffee','Breakfast','Solo or two'],ico:'<circle cx="12" cy="14" r="4"/><path d="M12 4v3M4 14H2M22 14h-2M5.6 7.6l2 2M18.4 7.6l-2 2M3 20h18"/>'},
@@ -801,6 +844,7 @@ document.documentElement.classList.add('js-anim');
 ['#map','#addr','#f-addr'].forEach(s=>$(s).href=MAPS);
 ['#mail','#sd-mail','#f-mail'].forEach(s=>$(s).href=gmail('Hello from the website'));
 $('#fr-btn').href=gmail('Franchise enquiry','Hi Bean & Bud team,\n\nI\'m interested in owning a Bean & Bud. A bit about me:\n\n');
+if(TOUCH)['#mail','#sd-mail','#f-mail','#fr-btn'].forEach(s=>$(s).removeAttribute('target'));
 ['#wa1','#sd-wa','#ph-wa'].forEach(s=>$(s).href=wa('Hi Bean & Bud, I have a question.'));
 
 /* ===== JOBURG TIME ===== */
@@ -814,7 +858,7 @@ tick();setInterval(tick,15000);
 
 /* ===== AGE GATE ===== */
 const gate=$('#gate');
-function enter(){gate.classList.add('gone');document.body.classList.remove('locked');setTimeout(()=>{gate.style.display='none';introAnim()},1100);}
+function enter(){gate.classList.add('gone');document.body.classList.remove('locked');introAnim();setTimeout(()=>{gate.style.display='none'},1250);}
 if(localStorage.getItem('bb18')==='1'){gate.style.display='none';document.body.classList.remove('locked');requestAnimationFrame(introAnim)}
 $('#gate-yes').onclick=()=>{localStorage.setItem('bb18','1');enter()};
 $('#gate-no').onclick=()=>{$('#gate-msg').style.display='block'};
@@ -823,7 +867,7 @@ $('#gate-no').onclick=()=>{$('#gate-msg').style.display='block'};
 let lenis=null;
 if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){lenis=new Lenis({lerp:.09});
  if(window.gsap&&window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
-const goTo=t=>{const el=typeof t==='string'?$(t):t;if(!el)return;lenis?lenis.scrollTo(el,{offset:-20,duration:1.4}):el.scrollIntoView({behavior:'smooth'})};
+const goTo=t=>{const el=typeof t==='string'?$(t):t;if(!el)return;const off=parseFloat(getComputedStyle(el).paddingTop)<60?-100:0;lenis?lenis.scrollTo(el,{offset:off,duration:1.4}):el.scrollIntoView({behavior:'smooth'})};
 $$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goTo(a.getAttribute('href'))}));
 const lock=on=>{document.body.classList.toggle('locked',on);lenis&&(on?lenis.stop():lenis.start())};
 
@@ -854,9 +898,9 @@ $('#rs-track').innerHTML=RESETS.map(r=>`<article class="rs-card glass" style="--
  <button class="btn btn-acc" style="background:${r.c};box-shadow:0 10px 40px -12px ${r.c}" data-book="${r.k}">Book ${r.w} <span class="arr">→</span></button></div>
  <span class="big">${r.w[0]}</span></article>`).join('');
 $('#f-resets').innerHTML=RESETS.map(r=>`<li><button data-book="${r.k}">${r.k}</button></li>`).join('')+`<li><button data-book="Just a table">Just a table</button></li>`;
-if(window.gsap&&window.ScrollTrigger&&matchMedia('(min-width:981px)').matches){gsap.registerPlugin(ScrollTrigger);
- const tr=$('#rs-track');gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+innerWidth*.08),ease:'none',scrollTrigger:{trigger:'#resets',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth*.6),pin:true,scrub:1,invalidateOnRefresh:true}});
- gsap.utils.toArray('.spec').forEach((s,i)=>gsap.from(s,{y:60,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 92%'}}));}
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);gsap.matchMedia().add('(min-width:981px)',()=>{
+ const tr=$('#rs-track');const endX=()=>{const l=tr.parentElement.getBoundingClientRect().left;return tr.lastElementChild.getBoundingClientRect().right-tr.getBoundingClientRect().left+2*l-document.documentElement.clientWidth};gsap.to(tr,{x:()=>-Math.max(0,endX()),ease:'none',scrollTrigger:{trigger:'#resets',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth*.6),pin:true,scrub:1,invalidateOnRefresh:true}});
+});}
 
 /* ===== SHELF ===== */
 $('#shelf-grid').innerHTML=SHELF.map((s,i)=>`<figure class="spec ${s.cls}" data-i="${i}"><img src="photos/${s.f}" alt="${s.t}" loading="lazy"><figcaption class="cap">${s.t}<span>${s.k}</span></figcaption></figure>`).join('');
@@ -876,20 +920,21 @@ $('#shelf-grid').innerHTML=SHELF.map((s,i)=>`<figure class="spec ${s.cls}" data-
   window.__heroMix&&window.__heroMix(v/100);}
  function fromEvt(e){const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*400-200,y=200-(e.clientY-r.top)/r.height*230;let a=Math.atan2(Math.max(y,0),x);set((1-a/Math.PI)*100)}
  svg.addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId);fromEvt(e)});
- svg.addEventListener('pointermove',e=>drag&&fromEvt(e));svg.addEventListener('pointerup',()=>drag=false);
+ svg.addEventListener('pointermove',e=>drag&&fromEvt(e));['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>drag=false));
  svg.addEventListener('keydown',e=>{if(['ArrowRight','ArrowUp'].includes(e.key)){set(v+5);e.preventDefault()}if(['ArrowLeft','ArrowDown'].includes(e.key)){set(v-5);e.preventDefault()}});
  set(15);window.__dialApply=()=>set(v);})();
 
 /* ===== SPEED DIAL ===== */
-const sd=$('#sd');$('#sd-btn').onclick=e=>{e.stopPropagation();const o=sd.classList.toggle('open');$('#sd-btn').setAttribute('aria-expanded',o);$('#sd-btn .tx').textContent=o?'Close':'Contact us'};
-document.addEventListener('click',e=>{if(!sd.contains(e.target)&&sd.classList.contains('open')){sd.classList.remove('open');$('#sd-btn .tx').textContent='Contact us'}});
+const sd=$('#sd');$('#sd-btn').onclick=e=>{e.stopPropagation();setSd(!sd.classList.contains('open'))};
+function setSd(o){sd.classList.toggle('open',o);$('#sd-btn').setAttribute('aria-expanded',o);$('#sd-btn').setAttribute('aria-label',o?'Close contact options':'Contact us');$('#sd-btn .tx').textContent=o?'Close':'Contact us'}
+document.addEventListener('click',e=>{if(!sd.contains(e.target)&&sd.classList.contains('open'))setSd(false)});
 
 /* ===== MODALS ===== */
 function openOv(id){$(id).classList.add('on');lock(true)}
 function closeOv(id){$(id).classList.remove('on');lock(false)}
 $$('[data-close]').forEach(b=>b.onclick=()=>closeOv('#'+b.closest('.ov').id));
 $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOv('#'+o.id)}));
-document.addEventListener('click',e=>{const p=e.target.closest('[data-phone]');if(p){e.preventDefault();sd.classList.remove('open');openOv('#ph-ov')}});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-phone]');if(p){e.preventDefault();setSd(false);openOv('#ph-ov')}});
 $('#ph-copy').onclick=()=>{navigator.clipboard?.writeText('067 980 8986');toast('Number copied')};
 
 /* ===== BOOKING ===== */
@@ -906,7 +951,7 @@ const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr'
 const dayOk=dow=>B.reset==='Sunday Reset'?dow===0:B.reset==='Business Reset'?dow>0&&dow<6:true;
 function buildDays(){const t=jhb();const [y,m,d]=t.date.split('-').map(Number);let h='';
  if(B.day&&!dayOk(new Date(B.day+'T12:00:00Z').getUTCDay())){B.day=null;B.time=null}
- for(let i=0;i<14;i++){const dt=new Date(Date.UTC(y,m-1,d+i));const iso=dt.toISOString().slice(0,10);h+=`<button type="button" class="day${B.day===iso?' on':''}" data-d="${iso}" ${dayOk(dt.getUTCDay())?'':'disabled style="opacity:.25;cursor:not-allowed"'}><small>${i===0?'Today':i===1?'Tmrw':DN[dt.getUTCDay()]}</small><b>${dt.getUTCDate()}</b><small>${MN[dt.getUTCMonth()]}</small></button>`}$('#bk-days').innerHTML=h;$('#day-month').textContent='Next two weeks'}
+ for(let i=0;i<14;i++){const dt=new Date(Date.UTC(y,m-1,d+i));const iso=dt.toISOString().slice(0,10);h+=`<button type="button" class="day${B.day===iso?' on':''}" data-d="${iso}" ${dayOk(dt.getUTCDay())&&!(i===0&&t.h>=20)?'':'disabled style="opacity:.25;cursor:not-allowed"'}><small>${i===0?'Today':i===1?'Tmrw':DN[dt.getUTCDay()]}</small><b>${dt.getUTCDate()}</b><small>${MN[dt.getUTCMonth()]}</small></button>`}$('#bk-days').innerHTML=h;$('#day-month').textContent='Next two weeks'}
 $('#bk-days').addEventListener('click',e=>{const o=e.target.closest('.day');if(!o||o.disabled)return;B.day=o.dataset.d;B.time=null;$$('#bk-days .day').forEach(x=>x.classList.toggle('on',x===o));buildSlots();err('')});
 function buildSlots(){if(!B.day){$('#bk-slots').innerHTML='<p style="color:var(--mute);font-size:.9rem">Pick a day first.</p>';return}const t=jhb();const today=B.day===t.date;const nowM=t.h*60+t.m+30;
  const groups=[['Morning',8,12],['Afternoon',12,17],['Evening',17,21]];
@@ -928,7 +973,8 @@ function finish(){const name=$('#bk-name').value.trim(),note=$('#bk-note').value
  requestAnimationFrame(()=>{const tr=$('#ticket .tr');$('#ticket').style.setProperty('--tw',tr.offsetWidth+'px')});
  const msg=`Hi Bean & Bud, I'd like to book a table.\n\nVisit: ${what}\nDate: ${nice(B.day)}\nTime: ${B.time}\nGuests: ${B.guests}\nSeating: ${B.seat}\nName: ${name}\nWhatsApp: ${$('#bk-phone').value.trim()}${note?`\nNote: ${note}`:''}\n\nRef: ${lastRef}. Everyone in the group is 18+.`;
  $('#bk-msg').textContent=msg;$('#bk-wa').href=wa(msg);B.msg=msg;B.what=what;
- localStorage.setItem('bbBooking',JSON.stringify({what,day:B.day,time:B.time}));myBook();}
+}
+$('#bk-wa2').addEventListener('click',()=>{localStorage.setItem('bbBooking',JSON.stringify({what:B.what,day:B.day,time:B.time}));myBook()});
 $('#bk-copy').onclick=()=>{navigator.clipboard?.writeText(B.msg);toast('Message copied')};
 $('#bk-ics').onclick=()=>{const [y,m,d]=B.day.split('-').map(Number);const [hh,mm]=B.time.split(':').map(Number);const s=new Date(Date.UTC(y,m-1,d,hh-2,mm)),e=new Date(s.getTime()+90*60000);const f=x=>x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bean & Bud//Booking//EN','BEGIN:VEVENT',`UID:${lastRef}@beanandbud.co.za`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(s)}`,`DTEND:${f(e)}`,`SUMMARY:${B.what} at Bean & Bud`,'LOCATION:88 Witkoppen Rd\\, Noordhang\\, 2188',`DESCRIPTION:Table for ${B.guests}. Ref ${lastRef}. Waiting for WhatsApp confirmation.`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -958,7 +1004,7 @@ $('#mybook').onclick=()=>openBooking();myBook();
  img.addEventListener('pointerup',up);img.addEventListener('pointercancel',up);
  $('#lb-stage').addEventListener('click',e=>{if(e.target.id==='lb-stage')close()});
  document.addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')close();if(e.key==='ArrowRight')open(i+1);if(e.key==='ArrowLeft')open(i-1);if(e.key==='+'||e.key==='=')zoom(z+.5);if(e.key==='-')zoom(z-.5);if(e.key==='0')zoom(1);return}
-  if(e.key==='Escape'){$$('.ov.on').forEach(o=>closeOv('#'+o.id));sd.classList.remove('open')}});})();
+  if(e.key==='Escape'){$$('.ov.on').forEach(o=>closeOv('#'+o.id));setSd(false)}});})();
 </script>
 
 <!-- ===== HERO 3D: bean ⇄ bud particle morph ===== -->
@@ -1002,13 +1048,13 @@ const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false
    vec3 bean=mix(vec3(.83,.55,.32),vec3(.95,.85,.7),vR*vR);vec3 bud=mix(vec3(.55,.72,.33),vec3(.85,.92,.6),vR*vR);
    vec3 col=mix(bean,bud,vM);gl_FragColor=vec4(col,a*.7);}`});
 const pts=new THREE.Points(geo,mat);const grp=new THREE.Group();grp.add(pts);scene.add(grp);
-const MOB=()=>innerWidth<=900;let DS=1.12;
+const MOB=()=>innerWidth<=900&&innerHeight>innerWidth*.85;let DS=1.12;
 function size(){
  // phones: fit the canvas into the free band between the nav and the headline, so nothing overlaps
- if(MOB()){const nb=document.getElementById('nav').getBoundingClientRect().bottom+8,hero=document.getElementById('hero').getBoundingClientRect(),kt=document.querySelector('.hero-c .wrap').getBoundingClientRect().top-hero.top;
+ if(MOB()){const ne=document.getElementById('nav'),nb=ne.offsetTop+ne.offsetHeight+8,hero=document.getElementById('hero').getBoundingClientRect(),kt=document.querySelector('.hero-c .wrap').getBoundingClientRect().top-hero.top;
   cv.style.top=nb+'px';cv.style.height=Math.max(150,kt-nb-42)+'px';cv.style.bottom='auto'}
  else{cv.style.top='';cv.style.height='';cv.style.bottom=''}
- const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const w=cv.clientWidth,h=cv.clientHeight;if(w!==size.w||h!==size.h){size.w=w;size.h=h;R.setSize(w,h,false)}cam.aspect=w/h;cam.updateProjectionMatrix();
  const k=Math.min(1,(w/h)/1.7);DS=MOB()?1.25:1.12*Math.max(.8,k);grp.position.x=MOB()?0:1.45*k;grp.position.y=MOB()?0:.2;grp.scale.setScalar(DS);}
 size();addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);
 let target=0,auto=true,mx=0,my=0,last=0;
@@ -1032,7 +1078,7 @@ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/inner
  else{hover=e.target===cv&&near(e);cv.style.cursor=hover?'grab':''}},{passive:true});
 cv.addEventListener('pointerdown',e=>{if(!near(e))return;drag={x:e.clientX,y:e.clientY,moved:0,t:performance.now()};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';auto=false;
  if(!touched){touched=true;hint.classList.add('gone')}});
-const release=e=>{if(!drag)return;const tap=drag.moved<8&&performance.now()-drag.t<350;drag=null;cv.style.cursor=hover?'grab':'';
+const release=e=>{if(!drag)return;const tap=e.type==='pointerup'&&drag.moved<8&&performance.now()-drag.t<350;drag=null;cv.style.cursor=hover?'grab':'';
  if(tap){setT(target>.5?0:1,true);U.uKick.value=1;}};
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
 cv.addEventListener('pointerleave',()=>{if(!drag){hover=false;U.uMouse.value.set(9,9)}});
